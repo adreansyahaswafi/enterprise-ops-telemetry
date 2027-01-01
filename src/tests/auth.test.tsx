@@ -59,7 +59,7 @@ describe('protected routes', () => {
     await submitLogin('password123');
 
     expect(await heading('Equipment')).toBeInTheDocument();
-    expect(await screen.findByText('10,000 records')).toBeInTheDocument();
+    expect(await screen.findByText(/10,000 records/)).toBeInTheDocument();
   });
 
   it('shows the server message when the credentials are wrong', async () => {

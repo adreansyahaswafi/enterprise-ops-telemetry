@@ -1,29 +1,136 @@
+import type { OnChangeFn, RowSelectionState, SortingState } from '@tanstack/react-table';
+import { useEffect, useState } from 'react';
 import { Button } from '@/components/atoms/Button';
-import { Spinner } from '@/components/atoms/Spinner';
-import { Alert } from '@/components/molecules/Alert';
+import { ColumnVisibilityMenu } from '@/components/molecules/ColumnVisibilityMenu';
+import { equipmentColumnOptions } from '@/components/organisms/equipmentColumns';
+import { EquipmentTable } from '@/components/organisms/EquipmentTable';
+import { FilterToolbar } from '@/components/organisms/FilterToolbar';
+import { PAGE_SIZES, serializeSort } from '@/features/equipment/listParams';
+import { useListParams } from '@/features/equipment/useListParams';
 import { useFetch } from '@/hooks/useFetch';
+import { usePreferencesStore } from '@/stores/preferencesStore';
 import type { Paginated } from '@/types/api';
-import type { Equipment } from '@/types/equipment';
+import { CATEGORIES, EQUIPMENT_STATUSES, SITES, type Equipment } from '@/types/equipment';
+
+const ALL = 'all';
+const NO_ROWS: Equipment[] = [];
+
+const options = (allLabel: string, values: readonly string[]) => [
+  { value: ALL, label: allLabel },
+  ...values.map((value) => ({
+    value,
+    label: value === value.toUpperCase() ? value[0] + value.slice(1).toLowerCase() : value,
+  })),
+];
+
+const FILTERS = [
+  { id: 'status', label: 'Status', options: options('All statuses', EQUIPMENT_STATUSES) },
+  { id: 'category', label: 'Category', options: options('All categories', CATEGORIES) },
+  { id: 'site', label: 'Site', options: options('All sites', SITES) },
+] as const;
 
 export function EquipmentPage() {
-  const { data, error, isInitialLoading, refetch } = useFetch<Paginated<Equipment>>({
+  const { params, update } = useListParams();
+  const { page, pageSize, search, status, category, site, sort } = params;
+  const columns = usePreferencesStore((state) => state.equipmentColumns);
+  const setColumns = usePreferencesStore((state) => state.setEquipmentColumns);
+
+  const { data, error, isInitialLoading, isRefetching, refetch } = useFetch<Paginated<Equipment>>({
     url: '/equipment',
-    params: { pageSize: 1 },
+    params: {
+      page,
+      pageSize,
+      search,
+      status,
+      category,
+      site,
+      sort: serializeSort(sort) || undefined,
+    },
+  });
+
+  // Selection belongs to one set of filters: acting on rows that are no longer listed is unsafe.
+  const filterKey = [search, status, category, site].join('|');
+  const [selection, setSelection] = useState<{ key: string; rows: RowSelectionState }>({
+    key: filterKey,
+    rows: {},
+  });
+  const selected = selection.key === filterKey ? selection.rows : {};
+  const selectedCount = Object.values(selected).filter(Boolean).length;
+
+  const changeSelection: OnChangeFn<RowSelectionState> = (next) =>
+    setSelection({ key: filterKey, rows: typeof next === 'function' ? next(selected) : next });
+
+  const changeSorting: OnChangeFn<SortingState> = (next) =>
+    update({ sort: typeof next === 'function' ? next(sort) : next });
+
+  // A shared link or a shrinking result can point past the last page.
+  const lastPage = data ? Math.max(1, Math.ceil(data.total / data.pageSize)) : undefined;
+  useEffect(() => {
+    if (!isRefetching && lastPage !== undefined && page > lastPage) {
+      update({ page: lastPage }, { replace: true });
+    }
   });
 
   return (
     <section className="space-y-3">
       <h1 className="text-xl font-semibold">Equipment</h1>
-      {isInitialLoading && <Spinner label="Loading equipment" />}
-      {error && (
-        <>
-          <Alert>{error.message}</Alert>
-          <Button intent="secondary" onClick={() => void refetch()}>
-            Try again
+
+      <FilterToolbar
+        search={{
+          label: 'Search by code or name',
+          value: search,
+          onChange: (value) => update({ search: value }, { replace: true }),
+        }}
+        filters={FILTERS.map((filter) => ({
+          id: filter.id,
+          label: filter.label,
+          options: filter.options,
+          value: params[filter.id] ?? ALL,
+        }))}
+        onFilterChange={(id, value) => update({ [id]: value === ALL ? undefined : value })}
+        onReset={() =>
+          update({ search: '', status: undefined, category: undefined, site: undefined, sort: [] })
+        }
+        actions={
+          <ColumnVisibilityMenu
+            columns={equipmentColumnOptions}
+            visibility={columns}
+            onChange={setColumns}
+          />
+        }
+      />
+
+      {selectedCount > 0 && (
+        <div className="flex items-center gap-3 text-sm" role="status">
+          <span>{selectedCount.toLocaleString('en')} selected</span>
+          <Button intent="secondary" size="sm" onClick={() => changeSelection({})}>
+            Clear selection
           </Button>
-        </>
+        </div>
       )}
-      {data && <p className="text-sm text-ink-muted">{data.total.toLocaleString('en')} records</p>}
+
+      <EquipmentTable
+        data={data?.items ?? NO_ROWS}
+        loading={isInitialLoading}
+        refreshing={isRefetching}
+        error={error?.message}
+        onRetry={() => void refetch()}
+        sorting={sort}
+        onSortingChange={changeSorting}
+        rowSelection={selected}
+        onRowSelectionChange={changeSelection}
+        columnVisibility={columns}
+        pagination={
+          data && {
+            page,
+            pageSize,
+            total: data.total,
+            pageSizeOptions: PAGE_SIZES,
+            onPageChange: (next) => update({ page: next }),
+            onPageSizeChange: (next) => update({ pageSize: next }),
+          }
+        }
+      />
     </section>
   );
 }
