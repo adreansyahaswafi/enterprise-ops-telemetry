@@ -115,14 +115,23 @@ e2e/               Playwright tests
 
 ## AI usage disclosure
 
-- **Tool:** Claude Code (Claude Sonnet 5.6).
-- **Stack and solution design:** recommended by the AI. The candidate answered the design questions,
-  accepted or adjusted each recommendation, and set the direction: `useFetch` and `useMutation`
-  wrappers based on a pattern from their own experience and own reusable components on Tailwind.
-- **Visual design:** screen mockups and the "Axis Telemetry" design system from Google Stitch,
-  provided by the candidate and implemented by the AI. Mockup elements without data or behaviour
-  behind them were left out.
-- **Code:** the application code, mock API and documentation were written by the AI.
-- **Tests:** unit, component, integration and end-to-end tests were set up and written by the AI.
-- **Validation:** type check, lint, tests, coverage and scripted browser checks, run by the AI.
-- **Candidate review:** _to be completed by the candidate before submission._
+The candidate directed the work and made the decisions. Claude Code (Claude Sonnet 5.6) was used as
+the executor.
+
+**Candidate**
+
+- Set the direction: `useFetch` and `useMutation` wrappers based on a pattern from their own
+  experience, and own reusable components on Tailwind.
+- Decided the stack and solution design, by answering the design questions and accepting or
+  adjusting the recommendations made by the AI.
+- Provided the screen mockups and the "Axis Telemetry" design system (Google Stitch).
+- Controlled delivery in vertical slices, decided when each was committed, and reported defects to
+  be fixed.
+- States that they understand the implementation and can explain it.
+
+**AI (Claude Code)**
+
+- Proposed options for the stack and design.
+- Wrote the application code, mock API, documentation and tests (unit, component, integration and
+  end-to-end).
+- Ran the type check, lint, tests, coverage and scripted browser checks.
