@@ -22,7 +22,7 @@ describe('seed data', () => {
   });
 
   it('provides 30 days of history ending on the anchor date', () => {
-    const history = historyFor({ id: 'eq-1', category: 'Crane' }, anchor);
+    const history = historyFor({ id: 'eq-1', category: 'Crane', site: 'Medan' }, anchor);
     expect(history).toHaveLength(HISTORY_DAYS);
     expect(history.at(-1)?.date).toBe('2026-12-01');
   });
