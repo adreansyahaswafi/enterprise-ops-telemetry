@@ -3,6 +3,7 @@ import type {
   Equipment,
   EquipmentActivity,
   EquipmentAlert,
+  ProductivityPoint,
   StatusChange,
 } from '../../src/types/equipment';
 import type { EquipmentValues } from '../../src/utils/equipmentSchema';
@@ -23,7 +24,18 @@ export function createRepository(items: Equipment[], anchor: Date) {
   const codes = new Set(items.map((item) => item.code));
   const recorded = new Map<string, StatusChange[]>();
   const created = new Set<string>();
+  const histories = new Map<string, ProductivityPoint[]>();
   let nextId = items.length + 1;
+
+  // Generated once per equipment, because the dashboard aggregates every history.
+  function history(item: Equipment): ProductivityPoint[] {
+    let points = histories.get(item.id);
+    if (!points) {
+      points = created.has(item.id) ? [] : historyFor(item, anchor);
+      histories.set(item.id, points);
+    }
+    return points;
+  }
 
   // Average output of the active equipment in each category, used for warning alerts.
   const output = new Map<Category, { sum: number; count: number }>();
@@ -107,16 +119,18 @@ export function createRepository(items: Equipment[], anchor: Date) {
     byId.delete(item.id);
     codes.delete(item.code);
     recorded.delete(item.id);
+    histories.delete(item.id);
   }
 
   return {
     items,
+    history,
     find: (id: string) => byId.get(id),
 
     activity(item: Equipment): EquipmentActivity {
       const statusChanges = statusChangesOf(item);
       return {
-        productivity: created.has(item.id) ? [] : historyFor(item, anchor),
+        productivity: history(item),
         statusChanges: [...statusChanges].reverse(),
         alerts: alertsOf(item, statusChanges),
       };

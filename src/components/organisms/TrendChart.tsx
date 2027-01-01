@@ -1,5 +1,7 @@
+import { memo } from 'react';
 import {
   CartesianGrid,
+  Legend,
   Line,
   LineChart,
   ResponsiveContainer,
@@ -17,7 +19,7 @@ interface TrendChartProps {
 
 const COLORS = ['#27466b', '#2f6b55', '#7d5f24', '#8c3f3f', '#55647a'];
 
-export function TrendChart({ data, xKey, series, label }: TrendChartProps) {
+export const TrendChart = memo(function TrendChart({ data, xKey, series, label }: TrendChartProps) {
   if (data.length === 0) {
     return <p className="py-8 text-center text-sm text-ink-muted">No history yet</p>;
   }
@@ -29,6 +31,7 @@ export function TrendChart({ data, xKey, series, label }: TrendChartProps) {
           <XAxis dataKey={xKey} tick={{ fontSize: 12 }} minTickGap={24} />
           <YAxis tick={{ fontSize: 12 }} />
           <Tooltip />
+          <Legend />
           {series.map((item, index) => (
             <Line
               key={item.key}
@@ -44,4 +47,4 @@ export function TrendChart({ data, xKey, series, label }: TrendChartProps) {
       </ResponsiveContainer>
     </div>
   );
-}
+});

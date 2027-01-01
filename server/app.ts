@@ -3,6 +3,7 @@ import { createRepository } from './data/repository';
 import { seedEquipment } from './data/seed';
 import { createSessions } from './lib/auth';
 import { authRoutes } from './routes/auth';
+import { dashboardRoutes } from './routes/dashboard';
 import { equipmentRoutes } from './routes/equipment';
 
 export interface AppOptions {
@@ -34,7 +35,9 @@ export function buildApp({
 
   const sessions = createSessions(sessionTtlMs);
   authRoutes(app, sessions);
-  equipmentRoutes(app, sessions, createRepository(seedEquipment(anchor, equipmentCount), anchor));
+  const repository = createRepository(seedEquipment(anchor, equipmentCount), anchor);
+  equipmentRoutes(app, sessions, repository);
+  dashboardRoutes(app, sessions, repository, anchor);
 
   return app;
 }
