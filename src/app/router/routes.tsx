@@ -17,6 +17,9 @@ const EquipmentDetailPage = lazy(async () => ({
 const EquipmentPage = lazy(async () => ({
   default: (await import('@/pages/EquipmentPage')).EquipmentPage,
 }));
+const MonitoringPage = lazy(async () => ({
+  default: (await import('@/pages/MonitoringPage')).MonitoringPage,
+}));
 
 export const routes: RouteObject[] = [
   { path: '/login', element: <LoginPage /> },
@@ -55,6 +58,14 @@ export const routes: RouteObject[] = [
             element: (
               <RequirePermission permission="equipment:view">
                 <EquipmentDetailPage />
+              </RequirePermission>
+            ),
+          },
+          {
+            path: '/monitoring',
+            element: (
+              <RequirePermission permission="dashboard:view">
+                <MonitoringPage />
               </RequirePermission>
             ),
           },

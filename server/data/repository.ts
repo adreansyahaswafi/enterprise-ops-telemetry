@@ -6,12 +6,14 @@ import type {
   ProductivityPoint,
   StatusChange,
 } from '../../src/types/equipment';
+import type { EquipmentEvent } from '../../src/types/monitoring';
 import type { EquipmentValues } from '../../src/utils/equipmentSchema';
 import { createRandom } from '../lib/random';
 import { historyFor } from './seed';
 
 const DAY_MS = 86_400_000;
 const FIELD = 'Field';
+const KEPT_CHANGES = 50;
 
 export type WriteResult =
   | { ok: true; equipment: Equipment }
@@ -125,6 +127,28 @@ export function createRepository(items: Equipment[], anchor: Date) {
   return {
     items,
     history,
+
+    /** Telemetry from the field. It does not change the version of the user-edited details. */
+    applyEvent({ equipmentId, status, productivity, timestamp }: EquipmentEvent) {
+      const item = byId.get(equipmentId);
+      if (!item || item.status === 'MAINTENANCE') return;
+
+      const changes = statusChangesOf(item);
+      recorded.set(
+        item.id,
+        status === item.status
+          ? changes
+          : [...changes, { status, at: timestamp, changedBy: FIELD }].slice(-KEPT_CHANGES),
+      );
+      Object.assign(item, { status, productivity, lastUpdated: timestamp });
+    },
+
+    statusCounts() {
+      const counts = { ACTIVE: 0, IDLE: 0, MAINTENANCE: 0, BREAKDOWN: 0 };
+      for (const item of items) counts[item.status] += 1;
+      return counts;
+    },
+
     find: (id: string) => byId.get(id),
 
     activity(item: Equipment): EquipmentActivity {

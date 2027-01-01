@@ -9,7 +9,13 @@ export function createSessions(ttlMs: number) {
   const tokenOf = (request: FastifyRequest) =>
     request.headers.authorization?.replace(/^Bearer /, '') ?? '';
 
+  const find = (token: string) => {
+    const session = sessions.get(token);
+    return session && session.expiresAt > Date.now() ? session : undefined;
+  };
+
   return {
+    find,
     create(user: User): Session {
       const session = { token: randomUUID(), expiresAt: Date.now() + ttlMs, user };
       sessions.set(session.token, session);
@@ -22,8 +28,8 @@ export function createSessions(ttlMs: number) {
     /** Route guard: 401 without a live session, 403 without the permission. */
     require(permission: Permission) {
       return async (request: FastifyRequest, reply: FastifyReply) => {
-        const session = sessions.get(tokenOf(request));
-        if (!session || session.expiresAt <= Date.now()) {
+        const session = find(tokenOf(request));
+        if (!session) {
           return reply.code(401).send({ message: 'Your session is not valid. Sign in again.' });
         }
         if (!can(session.user.role, permission)) {

@@ -35,5 +35,8 @@ A moment when Equipment moved to another Equipment Status, reported from the fie
 A recorded incident on one piece of Equipment, with a severity, open until its condition clears.
 _Avoid_: Notification, warning (as a noun for the record itself)
 
+**Notification**:
+A passing on-screen notice that new Critical Alerts were raised. It is not a record.
+
 **Critical Alert**:
 An Alert raised because Equipment entered breakdown. The KPI counts those open now, regardless of any date range.

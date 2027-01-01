@@ -5,6 +5,7 @@ import { Spinner } from '@/components/atoms/Spinner';
 import { Navigation } from '@/components/organisms/Navigation';
 import { DashboardLayout } from '@/components/templates/DashboardLayout';
 import { can, ROLE_LABELS } from '@/features/authentication/permissions';
+import { LiveControls } from '@/features/monitoring/LiveControls';
 import { useMutation } from '@/hooks/useMutation';
 import { useAuthStore } from '@/stores/authStore';
 import { NAVIGATION } from './navigation';
@@ -23,7 +24,8 @@ export function AppLayout() {
         <Navigation items={NAVIGATION.filter((item) => can(user.role, item.permission))} />
       }
       account={
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <LiveControls />
           <span className="text-sm text-ink-muted">
             {user.name} · {ROLE_LABELS[user.role]}
           </span>

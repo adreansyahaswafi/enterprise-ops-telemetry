@@ -12,6 +12,13 @@ Restarting the API ends every session.
 - Route guards and hidden links in the browser are usability features, not a security boundary.
 - A 401, or reaching the expiry time, ends the session and clears the query cache.
 
+## Live connection
+
+The WebSocket sends the token in its first message, not in the URL, so it does not end up in access
+logs. The server closes the socket with code 4401 for an unknown or expired session, and checks the
+session again before every broadcast. A production system should also check the `Origin` header and
+limit message size and rate.
+
 ## Token storage
 
 The session is kept in `localStorage` so that it survives a reload and stays consistent across tabs.

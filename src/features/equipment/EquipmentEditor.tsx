@@ -60,7 +60,11 @@ export function EquipmentEditor({ equipment, onClose }: EquipmentEditorProps) {
   async function save(values: EquipmentValues, target = base) {
     try {
       if (target) {
-        await update.mutateAsync({ ...values, id: target.id, version: target.version });
+        // The field may have changed the status while the form was open. If the user
+        // left it alone, keep the live one rather than writing the old value back.
+        const status =
+          values.status === target.status && equipment ? equipment.status : values.status;
+        await update.mutateAsync({ ...values, status, id: target.id, version: target.version });
       } else {
         await create.mutateAsync(values);
       }

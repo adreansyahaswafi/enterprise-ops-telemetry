@@ -1,9 +1,13 @@
 import '@testing-library/jest-dom/vitest';
 import { cleanup, configure } from '@testing-library/react';
-import { afterEach } from 'vitest';
+import { afterEach, beforeEach } from 'vitest';
+import { useMonitoringStore } from '@/stores/monitoringStore';
 
 // The first render of a lazy page also has to import it.
 configure({ asyncUtilTimeout: 5000 });
+
+// Component tests do not open the live connection.
+beforeEach(() => useMonitoringStore.setState({ paused: true }));
 
 afterEach(() => {
   cleanup();

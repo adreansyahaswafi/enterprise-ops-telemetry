@@ -8,7 +8,11 @@ export default defineConfig({
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   server: {
     proxy: {
-      '/api': { target: 'http://localhost:4000', rewrite: (path) => path.replace(/^\/api/, '') },
+      '/api': {
+        target: 'http://localhost:4000',
+        ws: true,
+        rewrite: (path) => path.replace(/^\/api/, ''),
+      },
     },
   },
   test: {
