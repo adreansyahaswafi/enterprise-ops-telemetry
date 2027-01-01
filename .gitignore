@@ -10,3 +10,6 @@ playwright-report
 .DS_Store
 # Confidential hiring material, never published
 docs/Senior_Frontend_Engineer_Coding_Assessment_1.md
+
+# Personal study notes, not part of the submission
+docs/belajar.md

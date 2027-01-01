@@ -1,4 +1,6 @@
 dist
 coverage
+playwright-report
+test-results
 package-lock.json
 docs/Senior_Frontend_Engineer_Coding_Assessment_1.md

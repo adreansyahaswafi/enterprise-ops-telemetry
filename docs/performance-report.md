@@ -57,6 +57,41 @@ soak test has not been run. The cause of the first increase has not been profile
 | Response size for 10,000 rows                     | 2.1 MB, uncompressed                    |
 | Dashboard requests in the browser                 | 306 to 392 ms, including 300 ms latency |
 
+## Before and after
+
+Production build, headless Chromium 161, 10,000-row table during the 30-second stress test. Each
+"before" variant removes one optimization from a copy of the project.
+
+| Measure                  | Optimized  | Without virtualization | Without batching |
+| ------------------------ | ---------- | ---------------------- | ---------------- |
+| Rows in the DOM          | 23         | 10,000                 | 23               |
+| Switch to 10,000 rows    | 407 ms     | 1,333 ms               | 403 ms           |
+| Average frame rate       | 60 fps     | 17.5 fps               | 33.3 fps         |
+| Worst frame              | 17 ms      | 433 ms                 | 117 ms           |
+| Long tasks               | 0          | 169                    | 145              |
+| Total blocking time      | 0 ms       | 13,611 ms              | 4,955 ms         |
+| Sort click during stress | 53 ms      | 2,656 ms               | 98 ms            |
+| Heap before / after      | 37 / 68 MB | 204 / 287 MB           | 37 / 69 MB       |
+
+"Without batching" writes every event to the cache as it arrives. Each variant was measured once.
+Screenshots taken during the runs are in `docs/performance/`.
+
+### With the CPU slowed 4 times
+
+The same runs with Chrome's CPU throttling, closer to a modest laptop.
+
+| Measure                  | Optimized | Without virtualization | Without batching |
+| ------------------------ | --------- | ---------------------- | ---------------- |
+| Switch to 10,000 rows    | 479 ms    | 4,259 ms               | 483 ms           |
+| Average frame rate       | 59.7 fps  | 3.8 fps                | 14 fps           |
+| Worst frame              | 83 ms     | 1,600 ms               | 433 ms           |
+| Long tasks               | 0         | 80                     | 320              |
+| Total blocking time      | 0 ms      | 37,917 ms              | 37,698 ms        |
+| Sort click during stress | 104 ms    | 20.7 s                 | 49.7 s           |
+
+The two slower variants could not keep up: their measurement windows stretched from 25 to 46 and
+75 seconds, so their totals and frame rates are not over the same period as the optimized run.
+
 ## Bundle
 
 Production build, largest chunks: entry 523 kB (165 kB gzip), charts 356 kB (103 kB gzip). Pages are
@@ -64,7 +99,5 @@ lazy-loaded, but the entry chunk is still above Vite's 500 kB warning.
 
 ## Still to do
 
-- Before-and-after comparison (batching off, virtualization off) with profiling evidence.
-- The same measurements on a production build.
+- A CPU profile of the optimized build, to explain the heap increase after the first run.
 - Reduce the entry chunk.
-- Put the measurement scripts in the repository so that the figures can be reproduced.
