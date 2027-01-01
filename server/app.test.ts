@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { CATEGORIES, EQUIPMENT_STATUSES, SITES } from '../src/types/equipment';
 import { buildApp } from './app';
 import { EQUIPMENT_COUNT, HISTORY_DAYS, historyFor, seedEquipment } from './data/seed';
@@ -30,9 +30,22 @@ describe('seed data', () => {
 
 describe('equipment API', () => {
   const app = buildApp({ anchor, equipmentCount: 200 });
+  let authorization = '';
+
+  beforeAll(async () => {
+    const response = await app.inject({
+      method: 'POST',
+      url: '/auth/login',
+      payload: { email: 'operator@ops.test', password: 'password123' },
+    });
+    authorization = `Bearer ${response.json().token}`;
+  });
+
+  const get = (url: string, headers: Record<string, string> = {}) =>
+    app.inject({ url, headers: { authorization, ...headers } });
 
   it('filters, sorts on several columns and paginates', async () => {
-    const response = await app.inject(
+    const response = await get(
       '/equipment?status=ACTIVE&sort=site:asc,utilization:desc&pageSize=5&page=2',
     );
     const body = response.json();
@@ -49,17 +62,17 @@ describe('equipment API', () => {
   });
 
   it('searches by code without regard to case', async () => {
-    const response = await app.inject('/equipment?search=exc-0001');
+    const response = await get('/equipment?search=exc-0001');
     expect(response.json().items[0].code).toBe('EXC-0001');
   });
 
   it('rejects an unknown sort field', async () => {
-    expect((await app.inject('/equipment?sort=password:asc')).statusCode).toBe(400);
+    expect((await get('/equipment?sort=password:asc')).statusCode).toBe(400);
   });
 
   it('returns 404 for unknown equipment', async () => {
-    expect((await app.inject('/equipment/nope')).statusCode).toBe(404);
-    expect((await app.inject('/equipment/nope/history')).statusCode).toBe(404);
+    expect((await get('/equipment/nope')).statusCode).toBe(404);
+    expect((await get('/equipment/nope/history')).statusCode).toBe(404);
   });
 
   it.each([401, 403, 404, 409, 500])('can simulate a %i response', async (status) => {
