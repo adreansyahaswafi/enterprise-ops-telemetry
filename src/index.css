@@ -1,0 +1,28 @@
+@import 'tailwindcss';
+
+/* Restrained palette: navy for actions, slate for surfaces, muted tones for status. */
+@theme {
+  --color-canvas: #f5f6f8;
+  --color-surface: #ffffff;
+  --color-border: #dde1e7;
+  --color-ink: #1c2633;
+  --color-ink-muted: #5b6675;
+
+  --color-primary: #27466b;
+  --color-primary-hover: #1e3755;
+
+  --color-status-active: #2f6b55;
+  --color-status-active-soft: #e8f1ed;
+  --color-status-idle: #55647a;
+  --color-status-idle-soft: #edf0f4;
+  --color-status-maintenance: #7d5f24;
+  --color-status-maintenance-soft: #f5efe2;
+  --color-status-breakdown: #8c3f3f;
+  --color-status-breakdown-soft: #f5e9e9;
+
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  @apply bg-canvas text-ink antialiased;
+}

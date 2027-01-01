@@ -1,0 +1,12 @@
+node_modules
+dist
+coverage
+test-results
+playwright-report
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+# Confidential hiring material, never published
+docs/Senior_Frontend_Engineer_Coding_Assessment_1.md
