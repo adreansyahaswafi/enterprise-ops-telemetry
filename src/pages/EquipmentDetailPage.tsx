@@ -1,12 +1,16 @@
+import { ArrowLeft, Pencil, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { Button } from '@/components/atoms/Button';
 import { Spinner } from '@/components/atoms/Spinner';
 import { Alert } from '@/components/molecules/Alert';
+import { Card } from '@/components/molecules/Card';
 import { ConfirmDialog } from '@/components/molecules/ConfirmDialog';
 import { StatusBadge } from '@/components/molecules/StatusBadge';
 import { alertColumns } from '@/components/organisms/alertColumns';
 import { DataTable } from '@/components/organisms/DataTable';
+import { KPIGrid } from '@/components/organisms/KPIGrid';
+import { PageHeader } from '@/components/organisms/PageHeader';
 import { TrendChart } from '@/components/organisms/TrendChart';
 import { DetailLayout } from '@/components/templates/DetailLayout';
 import { usePermission } from '@/features/authentication/usePermission';
@@ -51,99 +55,103 @@ export function EquipmentDetailPage() {
   }
 
   const facts = [
-    ['Category', item.category],
-    ['Site', item.site],
-    ['Utilization', `${item.utilization.toFixed(1)}%`],
-    ['Productivity', `${item.productivity.toFixed(1)} units/h`],
-    ['Last updated', formatDateTime(item.lastUpdated)],
-    ['Version', String(item.version)],
+    { label: 'Utilization', value: `${item.utilization.toFixed(1)}%`, hint: 'Current reading' },
+    {
+      label: 'Productivity',
+      value: `${item.productivity.toFixed(1)} u/hr`,
+      hint: 'Current reading',
+    },
+    { label: 'Category and site', value: item.category, hint: item.site },
+    {
+      label: 'Last telemetry',
+      value: formatDateTime(item.lastUpdated),
+      hint: `Version ${item.version}`,
+    },
   ];
 
   return (
     <DetailLayout
-      back={
-        <Link to="/equipment" className="text-sm font-medium text-primary underline">
-          Back to equipment
-        </Link>
+      header={
+        <PageHeader
+          leading={
+            <Link
+              to="/equipment"
+              className="inline-flex h-8 items-center gap-1 rounded-md border border-border px-3 text-xs font-medium hover:bg-surface-low"
+            >
+              <ArrowLeft aria-hidden className="size-3.5" />
+              Equipment
+            </Link>
+          }
+          title={
+            <>
+              <span className="font-mono text-base text-primary">{item.code}</span> · {item.name}
+            </>
+          }
+          badge={<StatusBadge status={item.status} />}
+          subtitle={`${item.site} · ${item.category}`}
+          actions={
+            <>
+              {canEdit && (
+                <Button intent="secondary" size="sm" onClick={() => setDialog('edit')}>
+                  <Pencil aria-hidden className="size-3.5" />
+                  Edit
+                </Button>
+              )}
+              {canDelete && (
+                <Button intent="danger" size="sm" onClick={() => setDialog('delete')}>
+                  <Trash2 aria-hidden className="size-3.5" />
+                  Delete
+                </Button>
+              )}
+            </>
+          }
+        />
       }
-      title={
-        <>
-          <h1 className="text-xl font-semibold">
-            {item.code} · {item.name}
-          </h1>
-          <StatusBadge status={item.status} />
-        </>
-      }
-      actions={
-        <>
-          {canEdit && (
-            <Button intent="secondary" onClick={() => setDialog('edit')}>
-              Edit
-            </Button>
-          )}
-          {canDelete && (
-            <Button intent="danger" onClick={() => setDialog('delete')}>
-              Delete
-            </Button>
-          )}
-        </>
-      }
-      sections={[
-        {
-          title: 'Information',
-          content: (
-            <dl className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-3">
-              {facts.map(([label, value]) => (
-                <div key={label}>
-                  <dt className="text-ink-muted">{label}</dt>
-                  <dd className="font-medium">{value}</dd>
-                </div>
-              ))}
-            </dl>
-          ),
-        },
-        {
-          title: 'Productivity, last 30 days',
-          content: (
-            <TrendChart
-              label="Daily productivity in units per hour"
-              data={activity.data?.productivity ?? []}
-              xKey="date"
-              series={[{ key: 'productivity', label: 'Units per hour' }]}
-            />
-          ),
-        },
-        {
-          title: 'Status history',
-          content: (
-            <ol className="space-y-2 text-sm">
-              {activity.data?.statusChanges.map((change) => (
-                <li key={`${change.at}-${change.status}`} className="flex flex-wrap gap-3">
-                  <StatusBadge status={change.status} />
-                  <span>{formatDateTime(change.at)}</span>
-                  <span className="text-ink-muted">{change.changedBy}</span>
-                </li>
-              ))}
-            </ol>
-          ),
-        },
-        {
-          title: 'Recent alerts',
-          content: (
-            <DataTable<EquipmentAlert>
-              columns={alertColumns}
-              data={activity.data?.alerts ?? []}
-              getRowId={getAlertId}
-              loading={activity.isInitialLoading}
-              error={activity.error?.message}
-              onRetry={() => void activity.refetch()}
-              emptyMessage="No alerts for this equipment"
-            />
-          ),
-        },
-      ]}
     >
       {remove.error && <Alert>{remove.error.message}</Alert>}
+
+      <KPIGrid items={facts} columns={4} />
+
+      <Card title="30-day historical productivity" subtitle="Daily throughput in units per hour">
+        <TrendChart
+          label="Daily productivity in units per hour"
+          data={activity.data?.productivity ?? []}
+          xKey="date"
+          series={[{ key: 'productivity', label: 'Units per hour' }]}
+        />
+      </Card>
+
+      <div className="grid gap-4 xl:grid-cols-[2fr_3fr]">
+        <Card title="Status transition history">
+          <ol className="divide-y divide-border">
+            {activity.data?.statusChanges.map((change) => (
+              <li
+                key={`${change.at}-${change.status}`}
+                className="flex flex-col items-start gap-1 py-2.5"
+              >
+                <span className="flex items-center gap-3">
+                  <StatusBadge status={change.status} />
+                  <span className="text-xs text-ink-muted">{change.changedBy}</span>
+                </span>
+                <span className="font-mono text-xs">{formatDateTime(change.at)}</span>
+              </li>
+            ))}
+          </ol>
+        </Card>
+
+        <Card title="Recent asset alerts">
+          <DataTable<EquipmentAlert>
+            columns={alertColumns}
+            data={activity.data?.alerts ?? []}
+            getRowId={getAlertId}
+            loading={activity.isInitialLoading}
+            error={activity.error?.message}
+            onRetry={() => void activity.refetch()}
+            emptyMessage="No alerts for this equipment"
+          />
+        </Card>
+      </div>
+
       {dialog === 'edit' && (
         <EquipmentEditor equipment={item} onClose={() => setDialog(undefined)} />
       )}

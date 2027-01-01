@@ -2,6 +2,9 @@
 
 ## Environment
 
+The stress test table and the "before and after" comparison below were measured before the visual
+redesign. The optimized build was measured again afterwards (see "After the redesign").
+
 |         |                                                       |
 | ------- | ----------------------------------------------------- |
 | Machine | Apple M3 Pro, 18 GB, macOS 26.5.1                     |
@@ -92,9 +95,26 @@ The same runs with Chrome's CPU throttling, closer to a modest laptop.
 The two slower variants could not keep up: their measurement windows stretched from 25 to 46 and
 75 seconds, so their totals and frame rates are not over the same period as the optimized run.
 
+## After the redesign
+
+The optimized production build with the current interface, measured with `npm run measure` under the
+same conditions (10,000-row table, 30-second stress test, one run each).
+
+| Measure                  | No throttling | CPU slowed 4 times |
+| ------------------------ | ------------- | ------------------ |
+| Rows in the DOM          | 23            | 23                 |
+| Switch to 10,000 rows    | 408 ms        | 533 ms             |
+| Average frame rate       | 60 fps        | 59.8 fps           |
+| Worst frame              | 17 ms         | 33 ms              |
+| Long tasks               | 0             | 0                  |
+| Sort click during stress | 67 ms         | 83 ms              |
+| Heap before / after      | 37 / 69 MB    | 37 / 69 MB         |
+
+The screenshots in `docs/performance/` show the earlier interface.
+
 ## Bundle
 
-Production build, largest chunks: entry 523 kB (165 kB gzip), charts 356 kB (103 kB gzip). Pages are
+Production build, largest chunks: entry 591 kB (188 kB gzip), charts 428 kB (120 kB gzip). Pages are
 lazy-loaded, but the entry chunk is still above Vite's 500 kB warning.
 
 ## Still to do

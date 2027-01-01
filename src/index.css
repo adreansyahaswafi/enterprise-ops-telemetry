@@ -1,28 +1,97 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/geist';
+@import '@fontsource/space-grotesk/600.css';
+@import '@fontsource/space-grotesk/700.css';
+@import '@fontsource/space-mono/400.css';
+@import '@fontsource/space-mono/700.css';
 
-/* Restrained palette: navy for actions, slate for surfaces, muted tones for status. */
+/* Axis Telemetry: teal for actions, cool graphite surfaces, crimson for critical states. */
 @theme {
-  --color-canvas: #f5f6f8;
+  --color-canvas: #f7faf8;
   --color-surface: #ffffff;
-  --color-border: #dde1e7;
-  --color-ink: #1c2633;
-  --color-ink-muted: #5b6675;
+  --color-surface-low: #f1f4f3;
+  --color-surface-high: #e5e9e7;
+  --color-border: #dbe3e1;
+  --color-ink: #181c1c;
+  --color-ink-muted: #3e4947;
 
-  --color-primary: #27466b;
-  --color-primary-hover: #1e3755;
+  --color-primary: #005c55;
+  --color-primary-hover: #004a44;
+  --color-on-primary: #ffffff;
+  --color-primary-soft: #d6ece9;
+  --color-danger: #a6002f;
+  --color-on-danger: #ffffff;
 
-  --color-status-active: #2f6b55;
-  --color-status-active-soft: #e8f1ed;
-  --color-status-idle: #55647a;
-  --color-status-idle-soft: #edf0f4;
-  --color-status-maintenance: #7d5f24;
-  --color-status-maintenance-soft: #f5efe2;
-  --color-status-breakdown: #8c3f3f;
-  --color-status-breakdown-soft: #f5e9e9;
+  --color-status-active: #047857;
+  --color-status-active-soft: #d1fae5;
+  --color-status-idle: #556360;
+  --color-status-idle-soft: #e5e9e7;
+  --color-status-maintenance: #b45309;
+  --color-status-maintenance-soft: #fef3c7;
+  --color-status-breakdown: #a6002f;
+  --color-status-breakdown-soft: #ffdad6;
 
-  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, monospace;
+
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+/* Utilities read these variables, so the dark theme only has to redefine them. */
+.dark {
+  color-scheme: dark;
+  --color-canvas: #101414;
+  --color-surface: #1c2020;
+  --color-surface-low: #181c1c;
+  --color-surface-high: #262b2a;
+  --color-border: #333a39;
+  --color-ink: #e0e3e1;
+  --color-ink-muted: #bdc9c6;
+
+  --color-primary: #80d5cb;
+  --color-primary-hover: #9ce5dc;
+  --color-on-primary: #003733;
+  --color-primary-soft: #23423f;
+  --color-danger: #ffb3b6;
+  --color-on-danger: #68001a;
+
+  --color-status-active: #6ee7b7;
+  --color-status-active-soft: #0f3a2c;
+  --color-status-idle: #bdc9c6;
+  --color-status-idle-soft: #313635;
+  --color-status-maintenance: #fbbf24;
+  --color-status-maintenance-soft: #3d2c0a;
+  --color-status-breakdown: #ffb3b6;
+  --color-status-breakdown-soft: #4d0f1c;
 }
 
 body {
-  @apply bg-canvas text-ink antialiased;
+  @apply bg-canvas text-ink text-sm antialiased;
+}
+
+h1,
+h2,
+h3 {
+  @apply font-display tracking-tight;
+}
+
+/* Recharts styles its tooltip inline with a white background. */
+.recharts-default-tooltip {
+  background-color: var(--color-surface) !important;
+  border-color: var(--color-border) !important;
+  border-radius: var(--radius-md);
+}
+
+.recharts-rectangle.recharts-tooltip-cursor {
+  fill: var(--color-surface-high);
+  stroke: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
 }

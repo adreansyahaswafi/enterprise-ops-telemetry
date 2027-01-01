@@ -117,22 +117,43 @@ export function utilizationBy(
   range: DateRange,
   groupBy: GroupBy,
 ): UtilizationReport {
-  const groups = new Map<string, { average: ReturnType<typeof mean>; equipment: number }>();
+  const groups = new Map<
+    string,
+    {
+      utilization: ReturnType<typeof mean>;
+      productivity: ReturnType<typeof mean>;
+      equipment: number;
+      active: number;
+      breakdowns: number;
+    }
+  >();
 
   for (const item of items) {
-    const group = groups.get(item[groupBy]) ?? { average: mean(), equipment: 0 };
+    const group = groups.get(item[groupBy]) ?? {
+      utilization: mean(),
+      productivity: mean(),
+      equipment: 0,
+      active: 0,
+      breakdowns: 0,
+    };
     groups.set(item[groupBy], group);
     group.equipment += 1;
+    if (item.status === 'ACTIVE') group.active += 1;
+    if (item.status === 'BREAKDOWN') group.breakdowns += 1;
     for (const point of historyOf(item)) {
-      if (within(point, range)) group.average.add(point.utilization);
+      if (!within(point, range)) continue;
+      group.utilization.add(point.utilization);
+      group.productivity.add(point.productivity);
     }
   }
 
   return {
     range,
-    rows: [...groups].flatMap(([group, { average, equipment }]) => {
-      const utilization = average.value();
-      return utilization === null ? [] : [{ group, utilization, equipment }];
+    rows: [...groups].flatMap(([group, { utilization, productivity, ...counts }]) => {
+      const average = utilization.value();
+      return average === null
+        ? []
+        : [{ group, utilization: average, productivity: productivity.value() ?? 0, ...counts }];
     }),
   };
 }

@@ -126,12 +126,12 @@ export function DataTable<T>({
         ref={scrollRef}
         aria-busy={loading || refreshing}
         className={cn(
-          'max-h-[60vh] overflow-auto rounded-lg border border-border bg-surface',
+          'max-h-[60vh] overflow-auto rounded-lg border border-border bg-surface shadow-xs',
           refreshing && 'opacity-70',
         )}
       >
         <table className="w-full min-w-max text-left text-sm" aria-rowcount={rows.length + 1}>
-          <thead className="sticky top-0 z-10 bg-surface shadow-[0_1px_0_var(--color-border)]">
+          <thead className="sticky top-0 z-10 bg-surface-low text-xs shadow-[0_1px_0_var(--color-border)]">
             {table.getHeaderGroups().map((group) => (
               <tr key={group.id}>
                 {selectable && (
@@ -164,7 +164,7 @@ export function DataTable<T>({
                           onClick={header.column.getToggleSortingHandler()}
                         >
                           {content}
-                          <span aria-hidden className="w-6 text-xs">
+                          <span aria-hidden className="min-w-3 text-xs">
                             {direction === 'asc' ? '▲' : direction === 'desc' ? '▼' : ''}
                             {direction && table.getState().sorting.length > 1
                               ? header.column.getSortIndex() + 1
@@ -209,8 +209,8 @@ export function DataTable<T>({
                     tabIndex={onRowClick ? 0 : undefined}
                     className={cn(
                       'border-b border-border last:border-0',
-                      onRowClick && 'cursor-pointer hover:bg-canvas',
-                      row.getIsSelected() && 'bg-canvas',
+                      onRowClick && 'cursor-pointer hover:bg-surface-low',
+                      row.getIsSelected() && 'bg-primary-soft/40',
                     )}
                     onClick={onRowClick && (() => onRowClick(row.original))}
                     onKeyDown={

@@ -28,25 +28,25 @@ flowchart LR
 
 ## Atomic Design hierarchy
 
-| Level     | Components                                                                                                                                                                                         | Rule                                |
-| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
-| Atoms     | Button, Input, Checkbox, Badge, Spinner, Skeleton                                                                                                                                                  | One element, no behaviour beyond it |
-| Molecules | SearchField, SelectField, FormField, PaginationControl, ColumnVisibilityMenu, DateRangeField, Dialog, ConfirmDialog, Alert, Card, KpiCard, QueryState, StatusBadge, ConnectionStatus, Notification | Combine atoms for one task          |
-| Organisms | DataTable, EquipmentTable, FilterToolbar, KPIGrid, Navigation, EquipmentForm, ConflictDialog, StatusDonut, TrendChart, GroupedBarChart                                                             | A whole region of a page            |
-| Templates | DashboardLayout, DetailLayout                                                                                                                                                                      | Layout with slots                   |
-| Pages     | Login, Dashboard, Analytics, Equipment, EquipmentDetail, Monitoring, Forbidden, NotFound                                                                                                           | Fetch data and wire it together     |
+| Level     | Components                                                                                                                                                                                                                  | Rule                                |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| Atoms     | Button, Input, Checkbox, Badge, Spinner, Skeleton                                                                                                                                                                           | One element, no behaviour beyond it |
+| Molecules | Brand, SearchField, SelectField, SegmentedControl, FormField, PaginationControl, ColumnVisibilityMenu, DateRangeField, Dialog, ConfirmDialog, Alert, Card, KpiCard, QueryState, StatusBadge, ConnectionStatus, Notification | Combine atoms for one task          |
+| Organisms | DataTable, EquipmentTable, FilterToolbar, PageHeader, Navigation, KPIGrid, EquipmentForm, ConflictDialog, StatusDonut, TrendChart, GroupedBarChart, UtilizationBars, SiteOverview, column sets (equipment, alert, event)    | A whole region of a page            |
+| Templates | DashboardLayout, DetailLayout                                                                                                                                                                                               | Layout with slots                   |
+| Pages     | Login, Dashboard, Analytics, Equipment, EquipmentDetail, Monitoring, Access, Forbidden, NotFound                                                                                                                            | Fetch data and wire it together     |
 
 Everything in `components/` receives data through props. ESLint rejects imports from `features`,
 `services`, `stores` and `pages` inside that folder.
 
 ### Organisms reused across pages
 
-| Organism      | Used by                                                            |
-| ------------- | ------------------------------------------------------------------ |
-| DataTable     | Equipment list (through EquipmentTable), equipment detail (alerts) |
-| FilterToolbar | Equipment list, Analytics (twice)                                  |
-| KPIGrid       | Dashboard, Monitoring                                              |
-| TrendChart    | Analytics, equipment detail                                        |
+| Organism      | Used by                                                                                                         |
+| ------------- | --------------------------------------------------------------------------------------------------------------- |
+| DataTable     | Equipment list (through EquipmentTable), equipment detail (alerts), monitoring event log, dashboard live stream |
+| FilterToolbar | Equipment list, Analytics                                                                                       |
+| KPIGrid       | Dashboard, Monitoring, equipment detail                                                                         |
+| TrendChart    | Dashboard, Analytics, equipment detail                                                                          |
 
 ## Dependencies
 
@@ -90,7 +90,13 @@ flowchart TD
 | ------------------------------------- | ---------------------- | -------------------------------------- |
 | Server data                           | TanStack Query         | Caching, invalidation, cancellation    |
 | Session                               | Zustand, persisted     | Survives reload, shared between tabs   |
-| Column visibility, date range         | Zustand, persisted     | User preferences across pages          |
+| Column visibility, date range, theme  | Zustand, persisted     | User preferences across pages          |
 | Connection and live metrics           | Zustand, not persisted | High-frequency, read by few components |
 | Equipment list filters, sort, page    | URL                    | Shareable, works with back and forward |
 | Analytics filters, selection, dialogs | Component state        | Local to one screen                    |
+
+## Theming
+
+The visual design ("Axis Telemetry") is expressed as Tailwind `@theme` tokens in `src/index.css`.
+Dark mode overrides the same CSS variables under `.dark`, so components and charts do not branch on
+the theme.

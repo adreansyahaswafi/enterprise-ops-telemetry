@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Input } from '@/components/atoms/Input';
-import { SelectField } from '@/components/molecules/SelectField';
+import { SegmentedControl } from '@/components/molecules/SegmentedControl';
 
 export type DateRangeValue = { days: number } | { from: string; to: string };
 
@@ -25,14 +25,14 @@ export function DateRangeField({
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <SelectField
+      <SegmentedControl
         label="Date range"
         value={custom || !('days' in value) ? CUSTOM : String(value.days)}
         options={[
-          { value: '7', label: 'Last 7 days' },
-          { value: '14', label: 'Last 14 days' },
-          { value: '30', label: 'Last 30 days' },
-          { value: CUSTOM, label: 'Custom range' },
+          { value: '7', label: '7d' },
+          { value: '14', label: '14d' },
+          { value: '30', label: '30d' },
+          { value: CUSTOM, label: 'Custom' },
         ]}
         onChange={(next) => {
           setCustom(next === CUSTOM);

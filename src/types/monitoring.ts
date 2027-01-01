@@ -3,6 +3,9 @@ import type { EquipmentStatus } from './equipment';
 export interface EquipmentEvent {
   eventId: string;
   equipmentId: string;
+  /** Added by the server for display. */
+  code?: string;
+  site?: string;
   status: EquipmentStatus;
   productivity: number;
   timestamp: string;

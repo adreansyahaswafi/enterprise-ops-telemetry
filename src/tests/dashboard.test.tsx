@@ -81,14 +81,15 @@ describe('dashboard', () => {
     ]) {
       expect(screen.getByText(label)).toBeInTheDocument();
     }
-    expect(screen.getByText('10,000')).toBeInTheDocument();
+    // Shown on the KPI card and in the middle of the donut.
+    expect(screen.getAllByText('10,000').length).toBeGreaterThan(0);
   });
 
   it('asks the server again when the date range changes', async () => {
     renderAt('/');
     await screen.findByText('64.9%');
 
-    await choose('Date range', 'Last 7 days');
+    await userEvent.click(screen.getByRole('button', { name: '7d' }));
 
     await waitFor(() => expect(lastParams('summary')).toEqual({ days: '7' }));
   });
@@ -111,7 +112,7 @@ describe('analytics', () => {
     renderAt('/analytics');
     expect(await screen.findAllByText('No data for these filters')).toHaveLength(2);
 
-    await choose('Interval', 'Weekly');
+    await userEvent.click(screen.getByRole('button', { name: 'Weekly' }));
     await choose('Group by', 'By category');
 
     await waitFor(() => expect(lastParams('productivity')).toMatchObject({ interval: 'weekly' }));

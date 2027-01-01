@@ -58,7 +58,7 @@ describe('protected routes', () => {
     expect(router.state.location.pathname).toBe('/login');
     await submitLogin('password123');
 
-    expect(await heading('Equipment')).toBeInTheDocument();
+    expect(await heading('Equipment Management')).toBeInTheDocument();
     expect(await screen.findByText(/10,000 records/)).toBeInTheDocument();
   });
 
@@ -80,14 +80,14 @@ describe('protected routes', () => {
     renderAt('/analytics');
 
     expect(await heading('Access denied')).toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: 'Analytics' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Site Analytics' })).not.toBeInTheDocument();
   });
 
   it('allows a manager into analytics', async () => {
     useAuthStore.getState().signIn(sessionFor('OPERATIONS_MANAGER'));
     renderAt('/analytics');
 
-    expect(await heading('Analytics')).toBeInTheDocument();
+    expect(await heading('Site Analytics')).toBeInTheDocument();
   });
 });
 

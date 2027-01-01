@@ -16,11 +16,13 @@ seeded mock API with 10,000 equipment, 5 sites, 4 statuses and 30 days of histor
 - **Real time:** WebSocket updates, pause and resume, reconnection with backoff, duplicate and
   out-of-order handling, a 1,000 events per second stress test.
 - **Data table:** one generic, virtualized component used by several screens.
+- **Interface:** light and dark theme, responsive layout with a navigation drawer on small screens,
+  and an access page that shows the permission matrix to administrators.
 
 ## Stack
 
 Vite, React 19, TypeScript (strict), React Router 7, TanStack Query, Table and Virtual, Zustand,
-Tailwind CSS 4, Radix UI, Recharts, React Hook Form, Zod, Fastify, Vitest, React Testing Library,
+Tailwind CSS 4, Radix UI, Lucide icons, Recharts, React Hook Form, Zod, Fastify, Vitest, React Testing Library,
 MSW, Playwright, ESLint, Prettier.
 
 ## Getting started
@@ -34,11 +36,11 @@ npm run dev
 
 Open http://localhost:5173. The API starts on port 4000.
 
-| Account           | Role               | Access                                                     |
-| ----------------- | ------------------ | ---------------------------------------------------------- |
-| admin@ops.test    | Administrator      | Everything, including delete, bulk actions and stress test |
-| manager@ops.test  | Operations Manager | Dashboard, analytics, monitoring, create and edit          |
-| operator@ops.test | Operator           | Dashboard, monitoring, read-only equipment                 |
+| Account           | Role               | Access                                                                  |
+| ----------------- | ------------------ | ----------------------------------------------------------------------- |
+| admin@ops.test    | Administrator      | Everything, including delete, bulk actions, stress test and access page |
+| manager@ops.test  | Operations Manager | Dashboard, analytics, monitoring, create and edit                       |
+| operator@ops.test | Operator           | Dashboard, monitoring, read-only equipment                              |
 
 Password for all three: `password123`.
 
@@ -116,8 +118,10 @@ e2e/               Playwright tests
 - **Tool:** Claude Code (Claude Sonnet 5.6).
 - **Stack and solution design:** recommended by the AI. The candidate answered the design questions,
   accepted or adjusted each recommendation, and set the direction: `useFetch` and `useMutation`
-  wrappers based on a pattern from their own experience, own reusable components on Tailwind, and a
-  restrained visual style.
+  wrappers based on a pattern from their own experience and own reusable components on Tailwind.
+- **Visual design:** screen mockups and the "Axis Telemetry" design system from Google Stitch,
+  provided by the candidate and implemented by the AI. Mockup elements without data or behaviour
+  behind them were left out.
 - **Code:** the application code, mock API and documentation were written by the AI.
 - **Tests:** unit, component, integration and end-to-end tests were set up and written by the AI.
 - **Validation:** type check, lint, tests, coverage and scripted browser checks, run by the AI.

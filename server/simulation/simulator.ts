@@ -43,6 +43,8 @@ export function createSimulator(repository: Repository, seed = 1) {
       const event: EquipmentEvent = {
         eventId: `evt-${++sequence}`,
         equipmentId: item.id,
+        code: item.code,
+        site: item.site,
         status,
         productivity: status === 'ACTIVE' ? Math.round((40 + random() * 240) * 10) / 10 : 0,
         timestamp: new Date(

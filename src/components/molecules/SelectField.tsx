@@ -17,7 +17,7 @@ export function SelectField({ label, value, options, onChange }: SelectFieldProp
     <Select.Root value={value} onValueChange={onChange}>
       <Select.Trigger
         aria-label={label}
-        className="inline-flex h-10 min-w-40 items-center justify-between gap-2 rounded-md border border-border bg-surface px-3 text-sm focus-visible:outline-2 focus-visible:outline-primary"
+        className="inline-flex h-10 min-w-40 items-center justify-between gap-2 rounded-md border border-border bg-surface-low px-3 text-sm focus-visible:outline-2 focus-visible:outline-primary"
       >
         <Select.Value />
         <Select.Icon aria-hidden>▾</Select.Icon>
@@ -33,7 +33,7 @@ export function SelectField({ label, value, options, onChange }: SelectFieldProp
               <Select.Item
                 key={option.value}
                 value={option.value}
-                className="cursor-pointer rounded px-3 py-1.5 text-sm outline-none data-highlighted:bg-canvas data-[state=checked]:font-medium data-[state=checked]:text-primary"
+                className="cursor-pointer rounded px-3 py-1.5 text-sm outline-none data-highlighted:bg-surface-low data-[state=checked]:font-medium data-[state=checked]:text-primary"
               >
                 <Select.ItemText>{option.label}</Select.ItemText>
               </Select.Item>

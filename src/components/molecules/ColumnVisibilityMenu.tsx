@@ -26,7 +26,7 @@ export function ColumnVisibilityMenu({ columns, visibility, onChange }: ColumnVi
               checked={visibility[column.id] !== false}
               onCheckedChange={(checked) => onChange({ ...visibility, [column.id]: checked })}
               onSelect={(event) => event.preventDefault()}
-              className="flex cursor-pointer items-center gap-2 rounded px-2 py-1.5 text-sm outline-none data-highlighted:bg-canvas"
+              className="flex cursor-pointer items-center gap-2 rounded px-2 py-1.5 text-sm outline-none data-highlighted:bg-surface-low"
             >
               <span className="w-3" aria-hidden>
                 <Menu.ItemIndicator>✓</Menu.ItemIndicator>

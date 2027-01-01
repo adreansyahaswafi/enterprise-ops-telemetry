@@ -42,7 +42,7 @@ const loadMs = Date.now() - loadStart;
 const domRows = await page.locator('tbody tr').count();
 const heapBeforeMB = await heapMB();
 
-await page.getByRole('link', { name: 'Monitoring' }).click();
+await page.getByRole('link', { name: 'Live Stream' }).click();
 await page.getByRole('button', { name: 'Run 30 s stress test' }).click();
 await page.goBack();
 await tableReady();

@@ -1,11 +1,13 @@
 import type { OnChangeFn, RowSelectionState, SortingState } from '@tanstack/react-table';
 import { useEffect, useState } from 'react';
+import { Plus } from 'lucide-react';
 import { useNavigate } from 'react-router';
 import { Button } from '@/components/atoms/Button';
 import { ColumnVisibilityMenu } from '@/components/molecules/ColumnVisibilityMenu';
 import { equipmentColumnOptions } from '@/components/organisms/equipmentColumns';
 import { EquipmentTable } from '@/components/organisms/EquipmentTable';
 import { FilterToolbar } from '@/components/organisms/FilterToolbar';
+import { PageHeader } from '@/components/organisms/PageHeader';
 import { usePermission } from '@/features/authentication/usePermission';
 import { BulkActions } from '@/features/equipment/BulkActions';
 import { EquipmentEditor } from '@/features/equipment/EquipmentEditor';
@@ -15,6 +17,7 @@ import { useFetch } from '@/hooks/useFetch';
 import { usePreferencesStore } from '@/stores/preferencesStore';
 import type { Paginated } from '@/types/api';
 import { CATEGORIES, EQUIPMENT_STATUSES, SITES, type Equipment } from '@/types/equipment';
+import { cn } from '@/utils/cn';
 import { toLabel } from '@/utils/format';
 
 const ALL = 'all';
@@ -79,74 +82,101 @@ export function EquipmentPage() {
   });
 
   return (
-    <section className="space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-xl font-semibold">Equipment</h1>
-        {canEdit && <Button onClick={() => setCreating(true)}>New equipment</Button>}
-      </div>
-      {creating && <EquipmentEditor onClose={() => setCreating(false)} />}
-
-      <FilterToolbar
-        search={{
-          label: 'Search by code or name',
-          value: search,
-          onChange: (value) => update({ search: value }, { replace: true }),
-        }}
-        filters={FILTERS.map((filter) => ({
-          id: filter.id,
-          label: filter.label,
-          options: filter.options,
-          value: params[filter.id] ?? ALL,
-        }))}
-        onFilterChange={(id, value) => update({ [id]: value === ALL ? undefined : value })}
-        onReset={() =>
-          update({ search: '', status: undefined, category: undefined, site: undefined, sort: [] })
+    <>
+      <PageHeader
+        title="Equipment Management"
+        subtitle={
+          data ? `${data.total.toLocaleString('en')} matching assets across 5 sites` : undefined
         }
-        actions={
-          <ColumnVisibilityMenu
-            columns={equipmentColumnOptions}
-            visibility={columns}
-            onChange={setColumns}
+      />
+      <section className="space-y-4 pt-4">
+        {creating && <EquipmentEditor onClose={() => setCreating(false)} />}
+
+        <div className="rounded-lg border border-border bg-surface p-4 shadow-xs">
+          <FilterToolbar
+            search={{
+              label: 'Search by code or name',
+              value: search,
+              onChange: (value) => update({ search: value }, { replace: true }),
+            }}
+            filters={FILTERS.map((filter) => ({
+              id: filter.id,
+              label: filter.label,
+              options: filter.options,
+              value: params[filter.id] ?? ALL,
+            }))}
+            onFilterChange={(id, value) => update({ [id]: value === ALL ? undefined : value })}
+            onReset={() =>
+              update({
+                search: '',
+                status: undefined,
+                category: undefined,
+                site: undefined,
+                sort: [],
+              })
+            }
+            actions={
+              <>
+                <ColumnVisibilityMenu
+                  columns={equipmentColumnOptions}
+                  visibility={columns}
+                  onChange={setColumns}
+                />
+                {canEdit && (
+                  <Button onClick={() => setCreating(true)}>
+                    <Plus aria-hidden className="size-4" />
+                    New equipment
+                  </Button>
+                )}
+              </>
+            }
           />
-        }
-      />
+        </div>
 
-      <div className="flex flex-wrap items-center gap-3 text-sm empty:hidden">
-        {selectedCount > 0 && (
-          <>
-            <span role="status">{selectedCount.toLocaleString('en')} selected</span>
-            <Button intent="secondary" size="sm" onClick={() => changeSelection({})}>
-              Clear selection
-            </Button>
-          </>
-        )}
-        {/* Stays mounted so a failure message survives the selection changing. */}
-        {canBulk && <BulkActions ids={selectedIds} onDone={() => changeSelection({})} />}
-      </div>
+        <div
+          className={cn(
+            'flex flex-wrap items-center gap-3 empty:hidden',
+            selectedCount > 0 && 'rounded-lg border border-primary/30 bg-primary-soft px-4 py-3',
+          )}
+        >
+          {selectedCount > 0 && (
+            <>
+              <span role="status" className="mr-auto font-medium">
+                {selectedCount.toLocaleString('en')} selected
+              </span>
+              <Button intent="secondary" size="sm" onClick={() => changeSelection({})}>
+                Clear selection
+              </Button>
+            </>
+          )}
+          {/* Stays mounted so a failure message survives the selection changing. */}
+          {canBulk && <BulkActions ids={selectedIds} onDone={() => changeSelection({})} />}
+        </div>
 
-      <EquipmentTable
-        data={data?.items ?? NO_ROWS}
-        loading={isInitialLoading}
-        refreshing={isRefetching}
-        error={error?.message}
-        onRetry={() => void refetch()}
-        sorting={sort}
-        onSortingChange={changeSorting}
-        rowSelection={canBulk ? selected : undefined}
-        onRowSelectionChange={changeSelection}
-        onRowClick={(equipment) => void navigate(`/equipment/${equipment.id}`)}
-        columnVisibility={columns}
-        pagination={
-          data && {
-            page,
-            pageSize,
-            total: data.total,
-            pageSizeOptions: PAGE_SIZES,
-            onPageChange: (next) => update({ page: next }),
-            onPageSizeChange: (next) => update({ pageSize: next }),
+        <EquipmentTable
+          data={data?.items ?? NO_ROWS}
+          loading={isInitialLoading}
+          refreshing={isRefetching}
+          error={error?.message}
+          onRetry={() => void refetch()}
+          sorting={sort}
+          onSortingChange={changeSorting}
+          rowSelection={canBulk ? selected : undefined}
+          onRowSelectionChange={changeSelection}
+          onRowClick={(equipment) => void navigate(`/equipment/${equipment.id}`)}
+          columnVisibility={columns}
+          pagination={
+            data && {
+              page,
+              pageSize,
+              total: data.total,
+              pageSizeOptions: PAGE_SIZES,
+              onPageChange: (next) => update({ page: next }),
+              onPageSizeChange: (next) => update({ pageSize: next }),
+            }
           }
-        }
-      />
-    </section>
+        />
+      </section>
+    </>
   );
 }

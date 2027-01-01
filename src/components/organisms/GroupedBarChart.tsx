@@ -19,9 +19,14 @@ export const GroupedBarChart = memo(function GroupedBarChart({
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: -16 }}>
           <CartesianGrid stroke="var(--color-border)" vertical={false} />
-          <XAxis dataKey={xKey} tick={{ fontSize: 12 }} />
-          <YAxis tick={{ fontSize: 12 }} domain={[0, 100]} />
-          <Tooltip />
+          <XAxis dataKey={xKey} tick={{ fontSize: 11, fill: 'var(--color-ink-muted)' }} />
+          <YAxis tick={{ fontSize: 11, fill: 'var(--color-ink-muted)' }} domain={[0, 100]} />
+          <Tooltip
+            contentStyle={{
+              background: 'var(--color-surface)',
+              borderColor: 'var(--color-border)',
+            }}
+          />
           <Bar
             dataKey={yKey}
             name={yLabel}

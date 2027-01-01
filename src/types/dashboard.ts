@@ -30,5 +30,12 @@ export interface ProductivityTrend {
 
 export interface UtilizationReport {
   range: DateRange;
-  rows: { group: string; utilization: number; equipment: number }[];
+  rows: {
+    group: string;
+    utilization: number;
+    productivity: number;
+    equipment: number;
+    active: number;
+    breakdowns: number;
+  }[];
 }

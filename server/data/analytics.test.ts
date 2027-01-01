@@ -69,8 +69,15 @@ describe('dashboard aggregation', () => {
 
   it('groups utilization', () => {
     expect(utilizationBy(items, historyOf, all, 'site').rows).toEqual([
-      { group: 'Medan', utilization: 40, equipment: 1 },
-      { group: 'Jakarta', utilization: 80, equipment: 1 },
+      { group: 'Medan', utilization: 40, productivity: 20, equipment: 1, active: 1, breakdowns: 0 },
+      {
+        group: 'Jakarta',
+        utilization: 80,
+        productivity: 50,
+        equipment: 1,
+        active: 0,
+        breakdowns: 1,
+      },
     ]);
   });
 });

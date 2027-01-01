@@ -7,9 +7,9 @@ const button = cva(
   {
     variants: {
       intent: {
-        primary: 'bg-primary text-white hover:bg-primary-hover',
-        secondary: 'border border-border bg-surface text-ink hover:bg-canvas',
-        danger: 'bg-status-breakdown text-white hover:brightness-90',
+        primary: 'bg-primary text-on-primary hover:bg-primary-hover',
+        secondary: 'border border-border bg-surface text-ink hover:bg-surface-low',
+        danger: 'bg-danger text-on-danger hover:brightness-90',
       },
       size: { sm: 'h-8 px-3 text-sm', md: 'h-10 px-4 text-sm' },
     },

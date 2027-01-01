@@ -5,7 +5,7 @@ test('signs in, navigates and signs out', async ({ page }) => {
   await signIn(page, 'admin');
   await expect(page.getByText('Total equipment')).toBeVisible();
 
-  await page.getByRole('link', { name: 'Analytics' }).click();
+  await page.getByRole('link', { name: 'Site Analytics' }).click();
   await expect(page.getByRole('heading', { name: 'Analytics' })).toBeVisible();
   await page.getByRole('link', { name: 'Equipment' }).click();
   await expect(page.getByRole('heading', { name: 'Equipment' })).toBeVisible();
@@ -45,4 +45,19 @@ test('signs out when the API rejects the token', async ({ page }) => {
   await page.getByRole('link', { name: 'Equipment' }).click();
 
   await expect(page.getByText('Your session expired. Sign in again.')).toBeVisible();
+});
+
+test('switches theme and remembers it', async ({ page }) => {
+  await signIn(page, 'admin');
+  await page.getByRole('button', { name: 'Use dark theme' }).click();
+  await expect(page.locator('html')).toHaveClass(/dark/);
+
+  await page.reload();
+  await expect(page.locator('html')).toHaveClass(/dark/);
+
+  // The login screen follows the theme too, also when it is the first screen loaded.
+  await page.getByRole('button', { name: 'Sign out' }).click();
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Sign in' })).toBeVisible();
+  await expect(page.locator('html')).toHaveClass(/dark/);
 });

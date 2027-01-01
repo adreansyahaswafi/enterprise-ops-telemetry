@@ -7,7 +7,9 @@
 - Live updates change values in place. A row does not move or disappear when it stops matching the
   current sort or filter until the next fetch.
 - Analytics filters are not in the URL, so they reset when you leave the page.
-- The monitoring page lists internal ids rather than equipment codes, because events carry ids.
+- Parts of the design mockups are not built: report export, comparison with the previous period,
+  target benchmarks, a global site filter and fields that the data does not have.
+- The dark theme has not been checked for contrast.
 - Warning alerts are derived when a record is opened. Only critical alerts raise a notification.
 - The stress test broadcasts to every connected client.
 - The entry bundle is above 500 kB before compression.
