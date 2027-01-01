@@ -1,10 +1,12 @@
 export class ApiError extends Error {
   readonly status: number;
+  readonly body: unknown;
 
-  constructor(status: number, message: string) {
+  constructor(status: number, message: string, body?: unknown) {
     super(message);
     this.name = 'ApiError';
     this.status = status;
+    this.body = body;
   }
 }
 
@@ -54,7 +56,7 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
     if (response.status === 401 && token && token === auth.getToken()) auth.onUnauthorized();
 
     const payload = (await response.json().catch(() => null)) as { message?: string } | null;
-    throw new ApiError(response.status, payload?.message ?? 'Something went wrong');
+    throw new ApiError(response.status, payload?.message ?? 'Something went wrong', payload);
   }
 
   return (response.status === 204 ? undefined : await response.json()) as T;

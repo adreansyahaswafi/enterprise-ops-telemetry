@@ -47,7 +47,7 @@ beforeEach(() => {
   useAuthStore.getState().signIn({
     token: 'test-token',
     expiresAt: Date.now() + 60_000,
-    user: { id: 'u', name: 'Test', email: 'test@ops.test', role: 'OPERATOR' },
+    user: { id: 'u', name: 'Test', email: 'test@ops.test', role: 'ADMINISTRATOR' },
   });
 });
 

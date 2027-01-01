@@ -1,26 +1,28 @@
 import type { OnChangeFn, RowSelectionState, SortingState } from '@tanstack/react-table';
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router';
 import { Button } from '@/components/atoms/Button';
 import { ColumnVisibilityMenu } from '@/components/molecules/ColumnVisibilityMenu';
 import { equipmentColumnOptions } from '@/components/organisms/equipmentColumns';
 import { EquipmentTable } from '@/components/organisms/EquipmentTable';
 import { FilterToolbar } from '@/components/organisms/FilterToolbar';
+import { usePermission } from '@/features/authentication/usePermission';
+import { BulkActions } from '@/features/equipment/BulkActions';
+import { EquipmentEditor } from '@/features/equipment/EquipmentEditor';
 import { PAGE_SIZES, serializeSort } from '@/features/equipment/listParams';
 import { useListParams } from '@/features/equipment/useListParams';
 import { useFetch } from '@/hooks/useFetch';
 import { usePreferencesStore } from '@/stores/preferencesStore';
 import type { Paginated } from '@/types/api';
 import { CATEGORIES, EQUIPMENT_STATUSES, SITES, type Equipment } from '@/types/equipment';
+import { toLabel } from '@/utils/format';
 
 const ALL = 'all';
 const NO_ROWS: Equipment[] = [];
 
 const options = (allLabel: string, values: readonly string[]) => [
   { value: ALL, label: allLabel },
-  ...values.map((value) => ({
-    value,
-    label: value === value.toUpperCase() ? value[0] + value.slice(1).toLowerCase() : value,
-  })),
+  ...values.map((value) => ({ value, label: toLabel(value) })),
 ];
 
 const FILTERS = [
@@ -34,6 +36,10 @@ export function EquipmentPage() {
   const { page, pageSize, search, status, category, site, sort } = params;
   const columns = usePreferencesStore((state) => state.equipmentColumns);
   const setColumns = usePreferencesStore((state) => state.setEquipmentColumns);
+  const canEdit = usePermission('equipment:edit');
+  const canBulk = usePermission('equipment:delete');
+  const [creating, setCreating] = useState(false);
+  const navigate = useNavigate();
 
   const { data, error, isInitialLoading, isRefetching, refetch } = useFetch<Paginated<Equipment>>({
     url: '/equipment',
@@ -55,7 +61,8 @@ export function EquipmentPage() {
     rows: {},
   });
   const selected = selection.key === filterKey ? selection.rows : {};
-  const selectedCount = Object.values(selected).filter(Boolean).length;
+  const selectedIds = Object.keys(selected).filter((id) => selected[id]);
+  const selectedCount = selectedIds.length;
 
   const changeSelection: OnChangeFn<RowSelectionState> = (next) =>
     setSelection({ key: filterKey, rows: typeof next === 'function' ? next(selected) : next });
@@ -73,7 +80,11 @@ export function EquipmentPage() {
 
   return (
     <section className="space-y-3">
-      <h1 className="text-xl font-semibold">Equipment</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-xl font-semibold">Equipment</h1>
+        {canEdit && <Button onClick={() => setCreating(true)}>New equipment</Button>}
+      </div>
+      {creating && <EquipmentEditor onClose={() => setCreating(false)} />}
 
       <FilterToolbar
         search={{
@@ -100,14 +111,18 @@ export function EquipmentPage() {
         }
       />
 
-      {selectedCount > 0 && (
-        <div className="flex items-center gap-3 text-sm" role="status">
-          <span>{selectedCount.toLocaleString('en')} selected</span>
-          <Button intent="secondary" size="sm" onClick={() => changeSelection({})}>
-            Clear selection
-          </Button>
-        </div>
-      )}
+      <div className="flex flex-wrap items-center gap-3 text-sm empty:hidden">
+        {selectedCount > 0 && (
+          <>
+            <span role="status">{selectedCount.toLocaleString('en')} selected</span>
+            <Button intent="secondary" size="sm" onClick={() => changeSelection({})}>
+              Clear selection
+            </Button>
+          </>
+        )}
+        {/* Stays mounted so a failure message survives the selection changing. */}
+        {canBulk && <BulkActions ids={selectedIds} onDone={() => changeSelection({})} />}
+      </div>
 
       <EquipmentTable
         data={data?.items ?? NO_ROWS}
@@ -117,8 +132,9 @@ export function EquipmentPage() {
         onRetry={() => void refetch()}
         sorting={sort}
         onSortingChange={changeSorting}
-        rowSelection={selected}
+        rowSelection={canBulk ? selected : undefined}
         onRowSelectionChange={changeSelection}
+        onRowClick={(equipment) => void navigate(`/equipment/${equipment.id}`)}
         columnVisibility={columns}
         pagination={
           data && {

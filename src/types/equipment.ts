@@ -26,3 +26,26 @@ export interface ProductivityPoint {
   productivity: number;
   utilization: number;
 }
+
+export interface StatusChange {
+  status: EquipmentStatus;
+  at: string;
+  /** "Field" for a change reported by the equipment itself, otherwise the user's name. */
+  changedBy: string;
+}
+
+export interface EquipmentAlert {
+  id: string;
+  equipmentId: string;
+  severity: 'CRITICAL' | 'WARNING';
+  message: string;
+  raisedAt: string;
+  /** Null while the condition is still present. */
+  resolvedAt: string | null;
+}
+
+export interface EquipmentActivity {
+  productivity: ProductivityPoint[];
+  statusChanges: StatusChange[];
+  alerts: EquipmentAlert[];
+}

@@ -1,11 +1,22 @@
+import { lazy } from 'react';
 import type { RouteObject } from 'react-router';
 import { RequireAuth, RequirePermission } from './guards';
-import { AnalyticsPage } from '@/pages/AnalyticsPage';
-import { DashboardPage } from '@/pages/DashboardPage';
-import { EquipmentPage } from '@/pages/EquipmentPage';
 import { LoginPage } from '@/pages/LoginPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { AppLayout } from './AppLayout';
+
+const AnalyticsPage = lazy(async () => ({
+  default: (await import('@/pages/AnalyticsPage')).AnalyticsPage,
+}));
+const DashboardPage = lazy(async () => ({
+  default: (await import('@/pages/DashboardPage')).DashboardPage,
+}));
+const EquipmentDetailPage = lazy(async () => ({
+  default: (await import('@/pages/EquipmentDetailPage')).EquipmentDetailPage,
+}));
+const EquipmentPage = lazy(async () => ({
+  default: (await import('@/pages/EquipmentPage')).EquipmentPage,
+}));
 
 export const routes: RouteObject[] = [
   { path: '/login', element: <LoginPage /> },
@@ -36,6 +47,14 @@ export const routes: RouteObject[] = [
             element: (
               <RequirePermission permission="equipment:view">
                 <EquipmentPage />
+              </RequirePermission>
+            ),
+          },
+          {
+            path: '/equipment/:id',
+            element: (
+              <RequirePermission permission="equipment:view">
+                <EquipmentDetailPage />
               </RequirePermission>
             ),
           },

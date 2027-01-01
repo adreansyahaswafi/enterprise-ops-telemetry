@@ -15,6 +15,7 @@ export function createSessions(ttlMs: number) {
       sessions.set(session.token, session);
       return session;
     },
+    userName: (request: FastifyRequest) => sessions.get(tokenOf(request))?.user.name ?? 'Unknown',
     revoke(request: FastifyRequest) {
       sessions.delete(tokenOf(request));
     },

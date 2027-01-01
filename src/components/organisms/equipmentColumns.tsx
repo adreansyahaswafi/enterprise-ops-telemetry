@@ -1,9 +1,9 @@
 import { createColumnHelper } from '@tanstack/react-table';
 import { StatusBadge } from '@/components/molecules/StatusBadge';
 import type { Equipment } from '@/types/equipment';
+import { formatDateTime } from '@/utils/format';
 
 const column = createColumnHelper<Equipment>();
-const dateTime = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
 
 export const equipmentColumns = [
   column.accessor('code', { header: 'Code' }),
@@ -26,7 +26,7 @@ export const equipmentColumns = [
   }),
   column.accessor('lastUpdated', {
     header: 'Last updated',
-    cell: (info) => dateTime.format(new Date(info.getValue())),
+    cell: (info) => formatDateTime(info.getValue()),
   }),
 ];
 

@@ -1,4 +1,5 @@
 import Fastify from 'fastify';
+import { createRepository } from './data/repository';
 import { seedEquipment } from './data/seed';
 import { createSessions } from './lib/auth';
 import { authRoutes } from './routes/auth';
@@ -33,7 +34,7 @@ export function buildApp({
 
   const sessions = createSessions(sessionTtlMs);
   authRoutes(app, sessions);
-  equipmentRoutes(app, sessions, seedEquipment(anchor, equipmentCount), anchor);
+  equipmentRoutes(app, sessions, createRepository(seedEquipment(anchor, equipmentCount), anchor));
 
   return app;
 }

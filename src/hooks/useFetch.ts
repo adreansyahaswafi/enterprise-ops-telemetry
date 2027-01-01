@@ -1,4 +1,4 @@
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { request, type ApiError, type QueryParams } from '@/services/api/client';
 
 interface UseFetchOptions {
@@ -15,7 +15,9 @@ export function useFetch<T>({ url, params, enabled = true, staleTime }: UseFetch
     queryFn: ({ signal }) => request<T>(url, { params, signal }),
     enabled,
     staleTime,
-    placeholderData: keepPreviousData,
+    // Keep old rows while params change, but never show another resource's data.
+    placeholderData: (previous, previousQuery) =>
+      previousQuery?.queryKey[0] === url ? previous : undefined,
   });
 
   return {

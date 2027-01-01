@@ -9,6 +9,10 @@ export default tseslint.config(
   js.configs.recommended,
   tseslint.configs.strict,
   {
+    // Destructuring a property away is how it is dropped from the rest object.
+    rules: { '@typescript-eslint/no-unused-vars': ['error', { ignoreRestSiblings: true }] },
+  },
+  {
     files: ['src/**/*.{ts,tsx}'],
     languageOptions: { globals: globals.browser },
     plugins: { 'react-hooks': reactHooks, 'jsx-a11y': jsxA11y },

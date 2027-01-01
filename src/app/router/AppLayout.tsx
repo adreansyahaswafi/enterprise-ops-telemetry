@@ -1,5 +1,7 @@
+import { Suspense } from 'react';
 import { Outlet } from 'react-router';
 import { Button } from '@/components/atoms/Button';
+import { Spinner } from '@/components/atoms/Spinner';
 import { Navigation } from '@/components/organisms/Navigation';
 import { DashboardLayout } from '@/components/templates/DashboardLayout';
 import { can, ROLE_LABELS } from '@/features/authentication/permissions';
@@ -36,7 +38,9 @@ export function AppLayout() {
         </div>
       }
     >
-      <Outlet />
+      <Suspense fallback={<Spinner label="Loading page" />}>
+        <Outlet />
+      </Suspense>
     </DashboardLayout>
   );
 }

@@ -28,6 +28,9 @@ The percentage of scheduled time that Equipment spent active, from 0 to 100.
 The output rate of Equipment in units per hour. Not comparable across categories.
 _Avoid_: Efficiency, performance
 
+**Status Change**:
+A moment when Equipment moved to another Equipment Status, reported from the field or made by a user.
+
 **Alert**:
 A recorded incident on one piece of Equipment, with a severity, open until its condition clears.
 _Avoid_: Notification, warning (as a noun for the record itself)

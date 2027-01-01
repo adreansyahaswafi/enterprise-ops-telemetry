@@ -1,6 +1,9 @@
 import '@testing-library/jest-dom/vitest';
-import { cleanup } from '@testing-library/react';
+import { cleanup, configure } from '@testing-library/react';
 import { afterEach } from 'vitest';
+
+// The first render of a lazy page also has to import it.
+configure({ asyncUtilTimeout: 5000 });
 
 afterEach(() => {
   cleanup();
