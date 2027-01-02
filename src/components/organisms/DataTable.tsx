@@ -141,7 +141,7 @@ export function DataTable<T>({
                       checked={table.getIsAllRowsSelected()}
                       indeterminate={table.getIsSomeRowsSelected()}
                       // Adds or removes this page and keeps selections from other pages.
-                      onChange={table.getToggleAllRowsSelectedHandler()}
+                      onCheckedChange={(checked) => table.toggleAllRowsSelected(checked)}
                     />
                   </th>
                 )}
@@ -223,12 +223,13 @@ export function DataTable<T>({
                     }
                   >
                     {selectable && (
-                      <td className="px-3">
+                      // The checkbox also clicks a hidden input: neither may open the row.
+                      // Keyboard users toggle the checkbox itself, so no key handler is needed.
+                      <td className="px-3" onClick={(event) => event.stopPropagation()}>
                         <Checkbox
                           aria-label={`Select row ${row.id}`}
                           checked={row.getIsSelected()}
-                          onChange={row.getToggleSelectedHandler()}
-                          onClick={(event) => event.stopPropagation()}
+                          onCheckedChange={(checked) => row.toggleSelected(checked)}
                         />
                       </td>
                     )}

@@ -14,7 +14,7 @@ afterEach(() => {
   if (typeof localStorage !== 'undefined') localStorage.clear();
 });
 
-// Browser APIs that jsdom lacks and Radix or TanStack Virtual call.
+// Browser APIs that jsdom lacks and Base UI or TanStack Virtual call.
 if (typeof window !== 'undefined') {
   window.ResizeObserver ??= class {
     observe() {}

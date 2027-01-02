@@ -1,8 +1,8 @@
-import * as Dialog from '@radix-ui/react-dialog';
 import { Menu } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { Button } from '@/components/atoms/Button';
 import { Brand } from '@/components/molecules/Brand';
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { HeaderControls } from './headerControls';
 
 interface DashboardLayoutProps {
@@ -25,23 +25,23 @@ export function DashboardLayout({ navigation, account, controls, children }: Das
   );
 
   const menu = (
-    <Dialog.Root open={open} onOpenChange={setOpen}>
-      <Dialog.Trigger asChild>
-        <Button intent="secondary" size="sm" className="lg:hidden" aria-label="Open menu">
-          <Menu aria-hidden className="size-4" />
-        </Button>
-      </Dialog.Trigger>
-      <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-30 bg-black/50" />
-        <Dialog.Content
-          aria-describedby={undefined}
-          className="fixed inset-y-0 left-0 z-30 w-64 border-r border-border bg-surface"
-        >
-          <Dialog.Title className="sr-only">Menu</Dialog.Title>
-          {rail(() => setOpen(false))}
-        </Dialog.Content>
-      </Dialog.Portal>
-    </Dialog.Root>
+    <Sheet open={open} onOpenChange={setOpen}>
+      <SheetTrigger
+        render={
+          <Button intent="secondary" size="sm" className="lg:hidden" aria-label="Open menu" />
+        }
+      >
+        <Menu aria-hidden className="size-4" />
+      </SheetTrigger>
+      <SheetContent
+        side="left"
+        showCloseButton={false}
+        className="border-border bg-surface data-[side=left]:w-64"
+      >
+        <SheetTitle className="sr-only">Menu</SheetTitle>
+        {rail(() => setOpen(false))}
+      </SheetContent>
+    </Sheet>
   );
 
   return (

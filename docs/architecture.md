@@ -28,6 +28,8 @@ flowchart LR
 
 ## Atomic Design hierarchy
 
+`components/ui/` holds the shadcn/ui files (built on Base UI). Atoms and molecules wrap them.
+
 | Level     | Components                                                                                                                                                                                                                  | Rule                                |
 | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
 | Atoms     | Button, Input, Checkbox, Badge, Spinner, Skeleton                                                                                                                                                                           | One element, no behaviour beyond it |

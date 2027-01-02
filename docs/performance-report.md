@@ -114,7 +114,7 @@ The screenshots in `docs/performance/` show the earlier interface.
 
 ## Bundle
 
-Production build, largest chunks: entry 591 kB (188 kB gzip), charts 428 kB (120 kB gzip). Pages are
+Production build, largest chunks: entry 608 kB (195 kB gzip), charts 427 kB (120 kB gzip). Pages are
 lazy-loaded, but the entry chunk is still above Vite's 500 kB warning.
 
 ## Still to do

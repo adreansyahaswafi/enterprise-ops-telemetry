@@ -1,4 +1,10 @@
-import * as Select from '@radix-ui/react-select';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 
 export interface SelectOption {
   value: string;
@@ -14,33 +20,21 @@ interface SelectFieldProps {
 
 export function SelectField({ label, value, options, onChange }: SelectFieldProps) {
   return (
-    <Select.Root value={value} onValueChange={onChange}>
-      <Select.Trigger
+    // `items` lets the closed trigger show the label of the value.
+    <Select items={options} value={value} onValueChange={(next) => next !== null && onChange(next)}>
+      <SelectTrigger
         aria-label={label}
-        className="inline-flex h-10 min-w-40 items-center justify-between gap-2 rounded-md border border-border bg-surface-low px-3 text-sm focus-visible:outline-2 focus-visible:outline-primary"
+        className="w-auto min-w-40 rounded-md bg-surface-low data-[size=default]:h-10"
       >
-        <Select.Value />
-        <Select.Icon aria-hidden>▾</Select.Icon>
-      </Select.Trigger>
-      <Select.Portal>
-        <Select.Content
-          position="popper"
-          sideOffset={4}
-          className="z-20 max-h-72 min-w-(--radix-select-trigger-width) overflow-auto rounded-md border border-border bg-surface shadow-md"
-        >
-          <Select.Viewport className="p-1">
-            {options.map((option) => (
-              <Select.Item
-                key={option.value}
-                value={option.value}
-                className="cursor-pointer rounded px-3 py-1.5 text-sm outline-none data-highlighted:bg-surface-low data-[state=checked]:font-medium data-[state=checked]:text-primary"
-              >
-                <Select.ItemText>{option.label}</Select.ItemText>
-              </Select.Item>
-            ))}
-          </Select.Viewport>
-        </Select.Content>
-      </Select.Portal>
-    </Select.Root>
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent alignItemWithTrigger={false} className="max-h-72">
+        {options.map((option) => (
+          <SelectItem key={option.value} value={option.value} className="py-1.5">
+            {option.label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
   );
 }

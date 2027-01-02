@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import 'tw-animate-css';
 @import '@fontsource-variable/geist';
 @import '@fontsource/space-grotesk/600.css';
 @import '@fontsource/space-grotesk/700.css';
@@ -35,9 +36,32 @@
   --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'Space Mono', ui-monospace, monospace;
 
+  --font-heading: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+
   --radius-md: 8px;
   --radius-lg: 12px;
 }
+
+/* The shadcn components use their own token names. They point at the ones above. */
+@theme inline {
+  --color-background: var(--color-canvas);
+  --color-foreground: var(--color-ink);
+  --color-popover: var(--color-surface);
+  --color-popover-foreground: var(--color-ink);
+  --color-primary-foreground: var(--color-on-primary);
+  --color-secondary: var(--color-surface-low);
+  --color-secondary-foreground: var(--color-ink);
+  --color-muted: var(--color-surface-low);
+  --color-muted-foreground: var(--color-ink-muted);
+  --color-accent: var(--color-surface-low);
+  --color-accent-foreground: var(--color-ink);
+  --color-destructive: var(--color-danger);
+  --color-input: var(--color-border);
+  --color-ring: var(--color-primary);
+}
+
+/* `dark:` follows the theme class, not the operating system. */
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* Utilities read these variables, so the dark theme only has to redefine them. */
 .dark {

@@ -50,13 +50,18 @@
 - **Consequences:** Every filter change is a request. Page sizes up to 10,000 remain available to
   demonstrate virtualization, at about 2 MB per request.
 
-## ADR-6: Own components on Radix primitives and Tailwind
+## ADR-6: shadcn/ui on Base UI, styled with Tailwind
 
 - **Context:** The shared interface must follow Atomic Design and be fully adjustable.
-- **Alternatives:** A complete component library; writing every widget from scratch.
-- **Decision:** Own atoms and molecules, with Radix for dialog, select and menu, `cva` for variants.
-- **Rationale:** Focus handling and keyboard support are hard to get right. Appearance stays ours.
-- **Consequences:** More code to maintain than with a finished library.
+- **Alternatives:** A complete component library; shadcn/ui on Radix (used first, then replaced);
+  writing every widget from scratch.
+- **Decision:** Generate button, input, checkbox, select, menu, dialog and sheet with shadcn/ui on
+  Base UI into `components/ui/`, restyle them to the design, and use them through our atoms and
+  molecules.
+- **Rationale:** Focus handling and keyboard support are hard to get right. The components are source
+  files in the repository, so appearance stays ours.
+- **Consequences:** Updates from shadcn are merged by hand, and the generated files carry parts that
+  are not used yet.
 
 ## ADR-7: Session token in localStorage
 

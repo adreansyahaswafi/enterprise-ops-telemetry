@@ -22,7 +22,7 @@ seeded mock API with 10,000 equipment, 5 sites, 4 statuses and 30 days of histor
 ## Stack
 
 Vite, React 19, TypeScript (strict), React Router 7, TanStack Query, Table and Virtual, Zustand,
-Tailwind CSS 4, Radix UI, Lucide icons, Recharts, React Hook Form, Zod, Fastify, Vitest, React Testing Library,
+Tailwind CSS 4, shadcn/ui (on Base UI), Lucide icons, Recharts, React Hook Form, Zod, Fastify, Vitest, React Testing Library,
 MSW, Playwright, ESLint, Prettier.
 
 ## Getting started
@@ -97,14 +97,14 @@ tests/e2e/         Playwright tests
 
 ### Why these libraries
 
-| Library                    | Reason                                                     |
-| -------------------------- | ---------------------------------------------------------- |
-| TanStack Query             | Caching, cancellation, optimistic updates                  |
-| Zustand                    | Small selectors, little boilerplate                        |
-| TanStack Table and Virtual | Headless, so markup and styling stay ours                  |
-| Radix UI                   | Accessible dialog, select and menu without imposed styling |
-| Recharts                   | Declarative charts that fit React composition              |
-| Fastify                    | Small server with WebSocket support and in-process testing |
+| Library                    | Reason                                                      |
+| -------------------------- | ----------------------------------------------------------- |
+| TanStack Query             | Caching, cancellation, optimistic updates                   |
+| Zustand                    | Small selectors, little boilerplate                         |
+| TanStack Table and Virtual | Headless, so markup and styling stay ours                   |
+| shadcn/ui on Base UI       | Accessible primitives as source files that we own and style |
+| Recharts                   | Declarative charts that fit React composition               |
+| Fastify                    | Small server with WebSocket support and in-process testing  |
 
 ## Documentation
 
@@ -117,8 +117,8 @@ tests/e2e/         Playwright tests
 
 ## AI usage disclosure
 
-The candidate directed the work and made the decisions. Claude Code (Claude Sonnet 5.6) was used as
-the executor.
+The candidate led the work and made the decisions, with heavy assistance from Claude Code (Claude
+Sonnet 5.6), which did the implementation.
 
 **Candidate**
 

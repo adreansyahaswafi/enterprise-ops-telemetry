@@ -1,24 +1,26 @@
-import { cva, type VariantProps } from 'class-variance-authority';
 import type { ComponentProps } from 'react';
-import { cn } from '@/utils/cn';
+import { Button as UiButton } from '@/components/ui/button';
 
-const button = cva(
-  'inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50',
-  {
-    variants: {
-      intent: {
-        primary: 'bg-primary text-on-primary hover:bg-primary-hover',
-        secondary: 'border border-border bg-surface text-ink hover:bg-surface-low',
-        danger: 'bg-danger text-on-danger hover:brightness-90',
-      },
-      size: { sm: 'h-8 px-3 text-sm', md: 'h-10 px-4 text-sm' },
-    },
-    defaultVariants: { intent: 'primary', size: 'md' },
-  },
-);
+const VARIANTS = { primary: 'default', secondary: 'outline', danger: 'destructive' } as const;
 
-type ButtonProps = ComponentProps<'button'> & VariantProps<typeof button>;
+type ButtonProps = Omit<ComponentProps<'button'>, 'className'> & {
+  className?: string;
+  intent?: keyof typeof VARIANTS;
+  size?: 'sm' | 'md';
+};
 
-export function Button({ className, intent, size, type = 'button', ...props }: ButtonProps) {
-  return <button type={type} className={cn(button({ intent, size }), className)} {...props} />;
+export function Button({
+  intent = 'primary',
+  size = 'md',
+  type = 'button',
+  ...props
+}: ButtonProps) {
+  return (
+    <UiButton
+      type={type}
+      variant={VARIANTS[intent]}
+      size={size === 'sm' ? 'sm' : 'default'}
+      {...props}
+    />
+  );
 }
