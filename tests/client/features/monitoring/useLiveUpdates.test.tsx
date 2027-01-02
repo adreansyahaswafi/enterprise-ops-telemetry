@@ -7,7 +7,7 @@ import { useAuthStore } from '@/stores/authStore';
 import { useMonitoringStore } from '@/stores/monitoringStore';
 import type { Equipment } from '@/types/equipment';
 import type { ServerMessage } from '@/types/monitoring';
-import { useLiveUpdates } from './useLiveUpdates';
+import { useLiveUpdates } from '@/features/monitoring/useLiveUpdates';
 
 class FakeSocket {
   static OPEN = 1;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { equipmentSchema } from './equipmentSchema';
+import { equipmentSchema } from '@/utils/equipmentSchema';
 
 const valid = {
   code: 'EXC-0001',

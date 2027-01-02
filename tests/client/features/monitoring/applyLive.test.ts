@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Equipment } from '@/types/equipment';
 import type { EquipmentEvent } from '@/types/monitoring';
-import { applyToPage } from './applyLive';
+import { applyToPage } from '@/features/monitoring/applyLive';
 
 const item = (id: string, status: Equipment['status']): Equipment => ({
   id,

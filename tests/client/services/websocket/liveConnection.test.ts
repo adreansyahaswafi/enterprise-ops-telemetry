@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { backoffDelay, createLiveConnection } from './liveConnection';
+import { backoffDelay, createLiveConnection } from '@/services/websocket/liveConnection';
 
 class FakeSocket {
   static OPEN = 1;

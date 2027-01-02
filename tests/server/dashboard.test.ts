@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
-import { buildApp } from './app';
+import { buildApp } from '@server/app';
 
 const app = buildApp({ equipmentCount: 40, anchor: new Date('2026-12-01T00:00:00Z') });
 

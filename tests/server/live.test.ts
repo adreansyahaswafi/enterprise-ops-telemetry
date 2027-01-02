@@ -1,10 +1,10 @@
 // @vitest-environment node
 import { afterAll, describe, expect, it } from 'vitest';
-import type { ServerMessage } from '../src/types/monitoring';
-import { buildApp } from './app';
-import { createRepository } from './data/repository';
-import { seedEquipment } from './data/seed';
-import { createSimulator } from './simulation/simulator';
+import type { ServerMessage } from '@/types/monitoring';
+import { buildApp } from '@server/app';
+import { createRepository } from '@server/data/repository';
+import { seedEquipment } from '@server/data/seed';
+import { createSimulator } from '@server/simulation/simulator';
 
 const app = buildApp({ equipmentCount: 50, live: { tickMs: 20, eventsPerTick: 5 } });
 afterAll(() => app.close());

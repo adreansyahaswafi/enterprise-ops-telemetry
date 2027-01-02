@@ -10,7 +10,12 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react(), tailwindcss()],
-    resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
+    resolve: {
+      alias: {
+        '@': fileURLToPath(new URL('./src', import.meta.url)),
+        '@server': fileURLToPath(new URL('./server', import.meta.url)),
+      },
+    },
     server: {
       proxy: {
         '/api': {
@@ -21,15 +26,14 @@ export default defineConfig(({ mode }) => {
       },
     },
     test: {
-      include: ['src/**/*.test.{ts,tsx}', 'server/**/*.test.ts'],
-      setupFiles: ['./src/tests/setup.ts'],
+      include: ['tests/{client,server}/**/*.test.{ts,tsx}'],
+      setupFiles: ['./tests/setup.ts'],
       coverage: {
         // Core business logic. Presentation is covered by component and E2E tests.
         include: [
           'server/{data,lib,routes,simulation}/**/*.ts',
           'src/{features,hooks,services,stores,utils}/**/*.{ts,tsx}',
         ],
-        exclude: ['**/*.test.{ts,tsx}'],
         thresholds: { statements: 80 },
       },
     },

@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { beforeAll, describe, expect, it } from 'vitest';
-import { CATEGORIES, EQUIPMENT_STATUSES, SITES } from '../src/types/equipment';
-import { buildApp } from './app';
-import { EQUIPMENT_COUNT, HISTORY_DAYS, historyFor, seedEquipment } from './data/seed';
+import { CATEGORIES, EQUIPMENT_STATUSES, SITES } from '@/types/equipment';
+import { buildApp } from '@server/app';
+import { EQUIPMENT_COUNT, HISTORY_DAYS, historyFor, seedEquipment } from '@server/data/seed';
 
 const anchor = new Date('2026-12-01T00:00:00Z');
 

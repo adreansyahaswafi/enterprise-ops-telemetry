@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
-import { createRepository } from './repository';
-import { seedEquipment } from './seed';
+import { createRepository } from '@server/data/repository';
+import { seedEquipment } from '@server/data/seed';
 
 const anchor = new Date('2026-12-01T00:00:00Z');
 const values = {

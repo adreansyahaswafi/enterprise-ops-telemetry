@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { can, type Permission, ROLES } from './permissions';
+import { can, type Permission, ROLES } from '@/features/authentication/permissions';
 
 describe('permission matrix', () => {
   it.each<[Permission, boolean[]]>([

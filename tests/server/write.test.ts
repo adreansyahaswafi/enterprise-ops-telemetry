@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
-import { buildApp } from './app';
+import { buildApp } from '@server/app';
 
 const app = buildApp({ equipmentCount: 10 });
 const body = {

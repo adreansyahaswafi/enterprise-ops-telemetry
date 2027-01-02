@@ -8,6 +8,12 @@
 | Integration | React Testing Library with MSW          | Routes and guards, session expiry, cache invalidation, optimistic rollback, conflicts, dashboard filters, live updates         |
 | End to end  | Playwright (Chromium), production build | Login and navigation, theme switch, search and filter, create, failed update, unauthorized access, conflict between two tabs   |
 
+## Layout
+
+Tests live apart from the source, in folders that mirror it: `tests/client/` for `src/` (screen-level
+flows in `tests/client/integration/`), `tests/server/` for `server/` and `tests/e2e/` for Playwright.
+Shared setup is in `tests/setup.ts`.
+
 ## Commands
 
 ```bash

@@ -79,7 +79,9 @@ src/pages/         Screens
 src/hooks/         useFetch, useMutation
 src/services/      HTTP and WebSocket clients
 src/stores/        Zustand stores
-e2e/               Playwright tests
+tests/client/      Unit, component and integration tests, mirroring src/
+tests/server/      API tests, mirroring server/
+tests/e2e/         Playwright tests
 ```
 
 ## Design

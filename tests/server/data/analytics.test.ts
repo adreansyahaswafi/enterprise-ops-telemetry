@@ -1,7 +1,13 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
-import type { Equipment, ProductivityPoint } from '../../src/types/equipment';
-import { periodOf, productivityTrend, resolveRange, summarize, utilizationBy } from './analytics';
+import type { Equipment, ProductivityPoint } from '@/types/equipment';
+import {
+  periodOf,
+  productivityTrend,
+  resolveRange,
+  summarize,
+  utilizationBy,
+} from '@server/data/analytics';
 
 const equipment = (
   id: string,

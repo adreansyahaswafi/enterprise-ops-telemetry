@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { pageNumbers } from './PaginationControl';
+import { pageNumbers } from '@/components/molecules/PaginationControl';
 
 describe('page numbers', () => {
   it.each([

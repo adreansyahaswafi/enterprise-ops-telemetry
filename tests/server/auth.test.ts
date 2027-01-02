@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { buildApp } from './app';
+import { buildApp } from '@server/app';
 
 const app = buildApp({ equipmentCount: 5, sessionTtlMs: 1000 });
 

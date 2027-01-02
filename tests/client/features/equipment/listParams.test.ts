@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseListParams, toSearchParams } from './listParams';
+import { parseListParams, toSearchParams } from '@/features/equipment/listParams';
 
 const parse = (query: string) => parseListParams(new URLSearchParams(query));
 

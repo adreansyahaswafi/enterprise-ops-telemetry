@@ -3,7 +3,7 @@ import { createColumnHelper } from '@tanstack/react-table';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { DataTable, type DataTableProps } from './DataTable';
+import { DataTable, type DataTableProps } from '@/components/organisms/DataTable';
 
 interface Item {
   id: string;

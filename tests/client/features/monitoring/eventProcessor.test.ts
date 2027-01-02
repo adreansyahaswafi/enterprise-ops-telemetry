@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { EquipmentEvent } from '@/types/monitoring';
-import { createEventProcessor } from './eventProcessor';
+import { createEventProcessor } from '@/features/monitoring/eventProcessor';
 
 const event = (eventId: string, equipmentId: string, second: number): EquipmentEvent => ({
   eventId,
