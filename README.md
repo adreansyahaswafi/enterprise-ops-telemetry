@@ -117,23 +117,10 @@ tests/e2e/         Playwright tests
 
 ## AI usage disclosure
 
-The candidate led the work and made the decisions, with heavy assistance from Claude Code (Claude
-Sonnet 5.6), which did the implementation.
-
-**Candidate**
-
-- Set the direction: `useFetch` and `useMutation` wrappers based on a pattern from their own
-  experience, and own reusable components on Tailwind.
-- Decided the stack and solution design, by answering the design questions and accepting or
-  adjusting the recommendations made by the AI.
-- Provided the screen mockups and the "Axis Telemetry" design system (Google Stitch).
-- Controlled delivery in vertical slices, decided when each was committed, and reported defects to
-  be fixed.
-- States that they understand the implementation and can explain it.
-
-**AI (Claude Code)**
-
-- Proposed options for the stack and design.
-- Wrote the application code, mock API, documentation and tests (unit, component, integration and
-  end-to-end).
-- Ran the type check, lint, tests, coverage and scripted browser checks.
+- **Tool:** Claude Code (Claude Sonnet 5.6).
+- **My role:** I led the design. I set the direction and made the decisions on the stack, the
+  architecture and the interface, provided the mockups, reviewed the work in slices and reported
+  defects. I understand the implementation and can explain it.
+- **Assisted areas:** design options, and writing the code, tests and documentation to those
+  decisions.
+- **Validation:** type check, lint, tests, coverage and browser checks, run with the tool.
